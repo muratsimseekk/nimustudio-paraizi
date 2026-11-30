@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Sayfa kendi açık/koyu temasını yönetir; tarayıcıların otomatik karartmasını kapatır. -->
+<meta name="color-scheme" content="light dark">
 <title>nimustudio</title>
 <meta name="description" content="nimustudio; eğitim, kişisel finans ve oyun alanlarında yapay zekâ destekli mobil uygulamalar geliştiren bağımsız bir stüdyo.">
 <meta property="og:title" content="nimustudio">
@@ -28,21 +30,25 @@ try{if(localStorage.getItem('nimu-tema')==='dark')document.documentElement.setAt
    COLOUR cream #FAF9F5, ink #141413, coral #D97757, deep coral #C15F3C
    TYPE Newsreader (as in the apps' headings) + Inter (as in the apps' body)
    LAYOUT laptop: text left, two phones right; phone: text, then the two phones side by side */
-:root{color-scheme:light;
+:root{color-scheme:only light;
 --bg:light-dark(#FAF9F5,#1F1E1D);--bg2:light-dark(#F0EEE6,#262624);--card:light-dark(#FFFFFF,#262624);
 --ink:light-dark(#141413,#F5F4EF);--soft:light-dark(#5C5A54,#B8B5AC);--faint:light-dark(#8F8B80,#807C72);
 --line:light-dark(#E5E2D9,#3A3934);--coral:light-dark(#D97757,#E0866A);--coral2:light-dark(#C15F3C,#E0866A);
 --wash:light-dark(#F3E4DB,#3A2E28);--arc:light-dark(#E8A98F,#5A3A2E);--dot:light-dark(#E2DDD2,#34332F);--band:light-dark(#C15F3C,#9E4A2E)}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:only dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html:lang(ar) *{letter-spacing:0!important}
+html:lang(zh) h1,html:lang(zh) h2{letter-spacing:0}
+html:lang(hi) h1,html:lang(bn) h1,html:lang(ar) h1{line-height:1.3}
+html:lang(hi) h2,html:lang(bn) h2,html:lang(ar) h2,html:lang(hi) .show h3,html:lang(bn) .show h3,html:lang(ar) .show h3{line-height:1.35}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 a{color:inherit}
 button{font:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 /* header */
 .top{position:relative;z-index:5;display:flex;align-items:center;gap:18px;padding-block:18px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto}
 .brand img{width:38px;height:38px;border-radius:50%}
 .word{font:700 25px/1 Newsreader,Georgia,serif;letter-spacing:-.02em}
 .word i{color:var(--coral);font-weight:600}
@@ -58,13 +64,13 @@ button{font:inherit}
 .lang-btn .g{color:var(--soft)}
 .lang-btn .chev{width:14px;height:14px;color:var(--faint);transition:transform .2s}
 .lang-btn[aria-expanded=true] .chev{transform:rotate(180deg)}
-.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 44px -18px rgba(58,42,32,.38);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility 0s .18s}
+.lang-menu{position:absolute;inset-inline-end:0;max-height:min(70vh,520px);overflow-y:auto;overscroll-behavior:contain;top:calc(100% + 8px);min-width:210px;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 44px -18px rgba(58,42,32,.38);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility 0s .18s}
 .lang-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
 .lang-menu .hd{padding:8px 12px 6px;font-size:13px;color:var(--faint);font-weight:500}
 .lang-menu [role=option]{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:500;outline:none}
 .lang-menu [role=option]:hover,.lang-menu [role=option]:focus-visible{background:var(--wash)}
 .lang-menu .code{width:32px;height:24px;display:grid;place-items:center;border-radius:7px;background:var(--bg2);font-size:12px;font-weight:700;color:var(--soft)}
-.lang-menu .ck{margin-left:auto;width:18px;height:18px;color:var(--coral2);opacity:0}
+.lang-menu .ck{margin-inline-start:auto;width:18px;height:18px;color:var(--coral2);opacity:0}
 .lang-menu [aria-selected=true]{font-weight:600}
 .lang-menu [aria-selected=true] .code{background:var(--coral2);color:#fff}
 .lang-menu [aria-selected=true] .ck{opacity:1}
@@ -115,7 +121,7 @@ h1{font:700 clamp(40px,5.2vw,62px)/1.04 Newsreader,Georgia,serif;letter-spacing:
 .card{background:#fff;border:1px solid #EBE8DF;border-radius:16px;padding:12px}
 .ic{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;color:#fff}
 .ic svg{width:15px;height:15px}
-.ai{font-size:9.5px;font-weight:700;color:#C15F3C;background:#F3E4DB;border-radius:5px;padding:1px 5px;margin-left:5px}
+.ai{font-size:9.5px;font-weight:700;color:#C15F3C;background:#F3E4DB;border-radius:5px;padding:1px 5px;margin-inline-start:5px}
 .bar{height:7px;border-radius:9px;background:#F0EEE6;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:9px;background:#D97757;transition:width .9s cubic-bezier(.2,.8,.2,1),background .4s}
 .num{font-variant-numeric:tabular-nums}
@@ -123,7 +129,7 @@ h1{font:700 clamp(40px,5.2vw,62px)/1.04 Newsreader,Georgia,serif;letter-spacing:
 .row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #EBE8DF;border-radius:12px;padding:7px 9px;margin-bottom:6px}
 .row b{display:block;font-size:12px;font-weight:600;line-height:1.25}
 .row small{font-size:10.5px;color:#8F8B80}
-.row .a{margin-left:auto;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .a{margin-inline-start:auto;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .new{animation:rin .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes rin{from{opacity:0;transform:translateY(-12px) scale(.95)}}
 .voice{position:absolute;left:0;right:0;bottom:66px;background:#141413;color:#fff;border-radius:16px;padding:10px 12px;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
@@ -154,8 +160,8 @@ h1{font:700 clamp(40px,5.2vw,62px)/1.04 Newsreader,Georgia,serif;letter-spacing:
 .ring{position:relative;width:150px;height:150px;margin:6px auto 8px;display:grid;place-items:center;text-align:center}
 .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .ring b{display:block;font:700 30px/1 Newsreader,Georgia,serif}
-.avs{display:flex;padding-left:8px;margin:4px 0 10px}
-.avs span{width:30px;height:30px;margin-left:-8px;border-radius:50%;border:2px solid #FAF9F5;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+.avs{display:flex;padding-inline-start:8px;margin:4px 0 10px}
+.avs span{width:30px;height:30px;margin-inline-start:-8px;border-radius:50%;border:2px solid #FAF9F5;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
 .mb{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:11.5px;margin-top:7px}
 .mb span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
 /* NetPusula scenes */
@@ -179,7 +185,7 @@ h1{font:700 clamp(40px,5.2vw,62px)/1.04 Newsreader,Georgia,serif;letter-spacing:
 .toast.dark{background:#141413}
 .toast svg{width:14px;height:14px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.kp{position:absolute;top:0;right:0;display:flex;align-items:center;gap:5px;border:1px solid #E5E2D9;background:#fff;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700}
+.kp{position:absolute;top:0;inset-inline-end:0;display:flex;align-items:center;gap:5px;border:1px solid #E5E2D9;background:#fff;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700}
 .kp svg{width:13px;height:13px;color:#C15F3C}
 .fc{perspective:900px;height:190px;margin:10px 0 12px}
 .fc-in{position:relative;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
@@ -209,8 +215,11 @@ h1{font:700 clamp(40px,5.2vw,62px)/1.04 Newsreader,Georgia,serif;letter-spacing:
 h2{font:700 clamp(30px,3.6vw,42px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0}
 .sec-head p{margin:0;color:var(--soft);max-width:28em}
 .sec-head.center{justify-content:center;text-align:center}
-.show{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.show+.show{margin-top:clamp(56px,8vw,112px)}
+.show{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+.show+.show{margin-top:clamp(8px,2vw,24px)}
+.show::after{content:"";position:absolute;inset:0 -12vw;z-index:-2;pointer-events:none;background:var(--tint);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%)}
+#paraizi{--tint:color-mix(in srgb,var(--coral) 15%,var(--bg))}
+#netpusula{--tint:color-mix(in srgb,#C99A4E 15%,var(--bg))}
 .show.rev .show-img{order:2}
 .show-img{border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(58,42,32,.55)}
 .show-img>img{display:block;width:100%;height:auto}
@@ -240,7 +249,6 @@ h2{font:700 clamp(30px,3.6vw,42px)/1.1 Newsreader,Georgia,serif;letter-spacing:-
 .flegal a:hover{color:var(--coral2);text-decoration:underline}
 .band2{background:var(--bg2)}
 .way{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(32px,5vw,72px);align-items:start}
-.way-hd{position:sticky;top:32px}
 .way-hd p{margin:16px 0 0;color:var(--soft);font-size:17px;max-width:26em}
 .princ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pr{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
@@ -248,6 +256,11 @@ h2{font:700 clamp(30px,3.6vw,42px)/1.1 Newsreader,Georgia,serif;letter-spacing:-
 .pi svg{width:24px;height:24px}
 .pr h3{font:700 21px/1.2 Newsreader,Georgia,serif;margin:0 0 8px;letter-spacing:-.01em}
 .pr p{margin:0;color:var(--soft);font-size:15.5px}
+.totop{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;width:48px;height:48px;padding:0;border:none;border-radius:50%;background:var(--coral2);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px -10px rgba(193,95,60,.7);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,background .2s,visibility 0s .25s}
+.totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s,background .2s}
+.totop:hover{background:var(--coral)}
+.totop:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.totop svg{width:22px;height:22px}
 .contact{background:var(--band);color:#fff}
 .contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:clamp(40px,6vw,72px)}
 .contact p{margin:8px 0 0;opacity:.9;font-size:17px}
@@ -263,7 +276,6 @@ footer a:hover{color:var(--coral2)}
 .hero-in{grid-template-columns:minmax(0,1fr);padding-block:28px 48px;gap:36px}
 .show{grid-template-columns:minmax(0,1fr);gap:28px}
 .way{grid-template-columns:minmax(0,1fr);gap:28px}
-.way-hd{position:static}
 .show.rev .show-img{order:0}
 .phone{zoom:1}
 }
@@ -271,14 +283,16 @@ footer a:hover{color:var(--coral2)}
 .princ{grid-template-columns:minmax(0,1fr)}
 .word{font-size:22px}
 .brand img{width:34px;height:34px}
-.stage{gap:12px}
-.phone{zoom:.64}
-.dev:nth-child(3){margin-top:30px}
+.stage{justify-content:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding:6px calc(50% - 118px) 10px}
+.stage::-webkit-scrollbar{display:none}
+.stage svg.arcs{display:none}
+.dev{flex:none;scroll-snap-align:center}
+.dev:nth-child(3){margin-top:0}
+.phone{zoom:1}
 .cap-t{font-size:13px;flex-direction:column;gap:0}
 .cap-t img{display:none}
 footer .lg{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:360px){.phone{zoom:.58}}
 </style>
 </head>
 <body>
@@ -294,8 +308,18 @@ footer .lg{grid-template-columns:minmax(0,1fr)}
       </button>
       <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Dil / Language">
         <li class="hd" role="presentation" data-i18n="langHd">Dil seçin</li>
-        <li role="option" data-v="tr" tabindex="-1" aria-selected="true"><span class="code">TR</span>Türkçe<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
-        <li role="option" data-v="en" tabindex="-1" aria-selected="false"><span class="code">EN</span>English<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="tr" lang="tr" tabindex="-1" aria-selected="true"><span class="code">TR</span>Türkçe<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="en" lang="en" tabindex="-1" aria-selected="false"><span class="code">EN</span>English<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="zh" lang="zh" tabindex="-1" aria-selected="false"><span class="code">ZH</span>中文<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="hi" lang="hi" tabindex="-1" aria-selected="false"><span class="code">HI</span>हिन्दी<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="es" lang="es" tabindex="-1" aria-selected="false"><span class="code">ES</span>Español<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="fr" lang="fr" tabindex="-1" aria-selected="false"><span class="code">FR</span>Français<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="ar" lang="ar" tabindex="-1" aria-selected="false"><span class="code">AR</span>العربية<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="bn" lang="bn" tabindex="-1" aria-selected="false"><span class="code">BN</span>বাংলা<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="pt" lang="pt" tabindex="-1" aria-selected="false"><span class="code">PT</span>Português<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="ru" lang="ru" tabindex="-1" aria-selected="false"><span class="code">RU</span>Русский<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="id" lang="id" tabindex="-1" aria-selected="false"><span class="code">ID</span>Bahasa Indonesia<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
+        <li role="option" data-v="de" lang="de" tabindex="-1" aria-selected="false"><span class="code">DE</span>Deutsch<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 7"/></svg></li>
       </ul>
     </div>
     <button class="pill ico" id="tema" type="button" aria-label="Tema">
@@ -336,7 +360,7 @@ footer .lg{grid-template-columns:minmax(0,1fr)}
         <div class="cap"><div class="cap-t"><img src="assets/paraizi-icon.png" alt=""><b>Paraİzi</b><span id="pzCap"></span></div><div class="dots" id="pzDots"></div></div>
       </div>
       <div class="dev">
-        <div class="phone" aria-hidden="true"><div class="scr">
+        <div class="phone" dir="ltr" aria-hidden="true"><div class="scr">
           <span class="notch"></span><div class="sb"><span>9:41</span><span>●●●</span></div>
           <div class="np-top"><b>NetPusula</b><span class="streak" id="npStreak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-9.5z"/></svg><span id="npSn">12</span></span></div>
           <div class="box np-box" id="npBox"></div>
@@ -362,7 +386,7 @@ footer .lg{grid-template-columns:minmax(0,1fr)}
       </div>
     </article>
     <article class="show rev" id="netpusula">
-      <div class="show-img np-img" role="img" aria-label="NetPusula: KPSS ve AGS hazırlık"><div class="np-in"><img src="assets/netpusula-icon.png" alt=""><div><b>NetPusula</b><span>Her gün biraz çalış,<br>sınava hazır gir.</span></div></div></div>
+      <div class="show-img np-img" dir="ltr" lang="tr" role="img" aria-label="NetPusula: KPSS ve AGS hazırlık"><div class="np-in"><img src="assets/netpusula-icon.png" alt=""><div><b>NetPusula</b><span>Her gün biraz çalış,<br>sınava hazır gir.</span></div></div></div>
       <div class="show-txt">
         <div class="show-hd"><img src="assets/netpusula-icon.png" alt=""><div><h3>NetPusula</h3><p class="tg" data-i18n="nTag">KPSS ve AGS hazırlık</p></div></div>
         <p class="desc" data-i18n="nD">KPSS ve AGS'ye her gün biraz çalışarak hazırlan. Günün sorusu, konu testleri ve yanlışlarından oluşan kartlarla eksiklerini kapat, arkadaşlarınla yarışarak motivasyonunu koru.</p>
@@ -407,6 +431,7 @@ footer .lg{grid-template-columns:minmax(0,1fr)}
     </div>
   </div>
 </footer>
+<button class="totop" id="totop" type="button" aria-label="Sayfanın başına dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
 
 <script>
 {
@@ -439,19 +464,302 @@ w3t:"AI does the dull part",w3p:"Understanding a spoken expense or picking quest
 w4t:"Your data stays yours",w4p:"We never ask for card or bank details. Delete your account and your data whenever you like, in one tap.",
 cTitle:"Have an idea or a question?",cSub:"Write to us for feedback, partnerships or support.",
 fPriv:"Privacy Policy",fTerms:"Terms of Use"};
+const DE={
+navApps:"Apps",navWay:"Unser Ansatz",navContact:"Kontakt",langHd:"Sprache wählen",
+h1:"Apps, die lehren, vereinfachen und unterhalten",
+lead:"nimustudio ist ein unabhängiges Studio für mobile Apps. Wir entwickeln einfache, KI-gestützte Apps für Lernen, persönliche Finanzen und Spiele: Apps, die man gern jeden Tag öffnet.",
+chipEdu:"Lernen",chipFin:"Finanzen",chipGame:"Spiele",chipAi:"KI",btnApps:"Unsere Apps",btnWrite:"Schreib uns",
+appsTitle:"Unsere Apps",
+pTag:"Ausgaben- und Budgetverwaltung",
+pF1:"Ausgaben und Kategorien in Sekunden hinzufügen, per Tastatur oder per Sprache.",
+pF2:"Lege Ausgabenlimits pro Kategorie fest und werde gewarnt, bevor du sie erreichst.",
+pF3:"Behalte deine Anlage- und Sparziele im Blick.",
+pF4:"Erstelle einen Haushalt und verwalte gemeinsame Ausgaben mit deiner Familie.",
+nTag:"KPSS- & AGS-Prüfungsvorbereitung (auf Türkisch)",
+nF1:"Themenquizze und jeden Tag eine neue Frage des Tages.",
+nF2:"Falsch beantwortete Fragen werden automatisch zu Lernkarten, die du später mit verteilter Wiederholung übst.",
+nF3:"Fragen mit Diagrammen, Karten und Lesetexten im echten Prüfungsformat.",
+nF4:"Tritt gegen Freunde an, steig in der Liga auf und halte deine Serie.",
+pD:"Sag einfach, was du ausgegeben hast, den Rest erledigt die KI. Paraİzi erfasst Betrag, Kategorie und Datum in Sekunden und zeigt Budget, Limits und Ziele auf einem Bildschirm.",
+nD:"Bereite dich jeden Tag ein bisschen auf KPSS und AGS vor, die türkischen Prüfungen für den öffentlichen Dienst. Schließe Lücken mit der Frage des Tages, Themenquizzen und Lernkarten aus deinen Fehlern, und bleib motiviert im Wettbewerb mit Freunden.",
+getIt:"Jetzt bei",soon:"Demnächst bei",lPriv:"Datenschutz",lTerms:"Nutzungsbedingungen",lDel:"Konto löschen",
+wayTitle:"Was uns wichtig ist",
+wayLead:"Vom Lernen über persönliche Finanzen bis zu Spielen und Alltagshelfern: Jede App, die wir entwickeln, folgt denselben vier Prinzipien.",
+w1t:"Eine Aufgabe, gut gemacht",w1p:"Jede App löst ein Problem. Keine überflüssigen Menüs und Einstellungen: Du weißt sofort, was zu tun ist.",
+w2t:"Jeden Tag ein bisschen, mit Freude",w2p:"Serien, Ligen und kleine Ziele machen Lernen und Sparen zu einer Gewohnheit, die sich wie ein Spiel anfühlt.",
+w3t:"Die KI erledigt den lästigen Teil",w3p:"Eine gesprochene Ausgabe verstehen oder Fragen passend zu deinen Lücken auswählen: Die KI übernimmt die Fleißarbeit.",
+w4t:"Deine Daten bleiben bei dir",w4p:"Wir fragen nie nach Karten- oder Bankdaten. Lösche dein Konto und deine Daten jederzeit mit einem Tippen.",
+cTitle:"Hast du eine Idee oder eine Frage?",cSub:"Schreib uns für Feedback, Kooperationen oder Support.",
+fPriv:"Datenschutzerklärung",fTerms:"Nutzungsbedingungen"};
+const ES={
+navApps:"Apps",navWay:"Nuestro enfoque",navContact:"Contacto",langHd:"Elige idioma",
+h1:"Apps que enseñan, simplifican y entretienen",
+lead:"nimustudio es un estudio independiente de apps móviles. Creamos apps sencillas e impulsadas por IA para el aprendizaje, las finanzas personales y los juegos: de esas que apetece abrir cada día.",
+chipEdu:"Aprendizaje",chipFin:"Finanzas",chipGame:"Juegos",chipAi:"IA",btnApps:"Nuestras apps",btnWrite:"Escríbenos",
+appsTitle:"Nuestras apps",
+pTag:"Control de gastos y presupuesto",
+pF1:"Añade gastos y categorías en segundos, escribiendo o con la voz.",
+pF2:"Pon límites de gasto por categoría y recibe un aviso antes de alcanzarlos.",
+pF3:"Sigue tus objetivos de inversión y ahorro.",
+pF4:"Crea un hogar y gestiona los gastos compartidos con tu familia.",
+nTag:"Preparación para KPSS y AGS (en turco)",
+nF1:"Tests por temas y una nueva pregunta del día, cada día.",
+nF2:"Las preguntas que fallas se convierten automáticamente en tarjetas para repasarlas más tarde con repetición espaciada.",
+nF3:"Preguntas con gráficos, mapas y textos de comprensión en el formato real del examen.",
+nF4:"Compite con amigos, sube en la liga y mantén tu racha.",
+pD:"Di lo que has gastado y deja que la IA haga el resto. Paraİzi registra el importe, la categoría y la fecha en segundos, y te muestra tu presupuesto, tus límites y tus objetivos en una sola pantalla.",
+nD:"Prepárate un poco cada día para el KPSS y el AGS, los exámenes de acceso al empleo público en Turquía. Cubre tus lagunas con la pregunta del día, tests por temas y tarjetas creadas a partir de tus errores, y mantén la motivación compitiendo con amigos.",
+getIt:"Disponible en",soon:"Próximamente en",lPriv:"Privacidad",lTerms:"Términos",lDel:"Eliminar cuenta",
+wayTitle:"Lo que nos importa",
+wayLead:"Del aprendizaje a las finanzas personales, de los juegos a las herramientas del día a día: cada app que creamos sigue los mismos cuatro principios.",
+w1t:"Una tarea, bien hecha",w1p:"Cada app resuelve un solo problema. Sin menús ni ajustes innecesarios: sabes qué hacer en cuanto la abres.",
+w2t:"Un poco cada día, con gusto",w2p:"Rachas, ligas y pequeñas metas convierten aprender y ahorrar en un hábito que se siente como un juego.",
+w3t:"La IA hace la parte aburrida",w3p:"Entender un gasto dicho en voz alta o elegir preguntas según tus lagunas: la IA se encarga del trabajo pesado.",
+w4t:"Tus datos son tuyos",w4p:"Nunca pedimos datos de tarjeta ni bancarios. Elimina tu cuenta y tus datos cuando quieras, con un toque.",
+cTitle:"¿Tienes una idea o una pregunta?",cSub:"Escríbenos para comentarios, colaboraciones o soporte.",
+fPriv:"Política de privacidad",fTerms:"Condiciones de uso"};
+const FR={
+navApps:"Applis",navWay:"Notre approche",navContact:"Contact",langHd:"Choisir la langue",
+h1:"Des applis qui apprennent, simplifient et divertissent",
+lead:"nimustudio est un studio indépendant d'applications mobiles. Nous créons des applis simples, propulsées par l'IA, pour l'apprentissage, les finances personnelles et le jeu : celles qu'on a envie d'ouvrir chaque jour.",
+chipEdu:"Apprentissage",chipFin:"Finances",chipGame:"Jeux",chipAi:"IA",btnApps:"Nos applis",btnWrite:"Nous écrire",
+appsTitle:"Nos applis",
+pTag:"Suivi des dépenses et du budget",
+pF1:"Ajoute dépenses et catégories en quelques secondes, au clavier ou à la voix.",
+pF2:"Fixe des plafonds de dépenses par catégorie et sois prévenu avant de les atteindre.",
+pF3:"Suis tes objectifs d'investissement et d'épargne.",
+pF4:"Crée un foyer et gère les dépenses communes avec ta famille.",
+nTag:"Préparation au KPSS et à l'AGS (en turc)",
+nF1:"Quiz par thème et une nouvelle question du jour, chaque jour.",
+nF2:"Les questions ratées deviennent automatiquement des fiches, à réviser plus tard grâce à la répétition espacée.",
+nF3:"Questions avec graphiques, cartes et textes, au format réel de l'examen.",
+nF4:"Affronte tes amis, grimpe dans la ligue et garde ta série.",
+pD:"Dis ce que tu as dépensé, l'IA s'occupe du reste. Paraİzi enregistre le montant, la catégorie et la date en quelques secondes, et affiche ton budget, tes plafonds et tes objectifs sur un seul écran.",
+nD:"Prépare-toi un peu chaque jour au KPSS et à l'AGS, les concours de la fonction publique turque. Comble tes lacunes avec la question du jour, des quiz par thème et des fiches créées à partir de tes erreurs, et reste motivé en affrontant tes amis.",
+getIt:"Disponible sur",soon:"Bientôt sur",lPriv:"Confidentialité",lTerms:"Conditions",lDel:"Supprimer le compte",
+wayTitle:"Ce qui compte pour nous",
+wayLead:"De l'apprentissage aux finances personnelles, des jeux aux outils du quotidien : chaque appli que nous créons suit les mêmes quatre principes.",
+w1t:"Une seule tâche, bien faite",w1p:"Chaque appli résout un seul problème. Pas de menus ni de réglages superflus : tu sais quoi faire dès l'ouverture.",
+w2t:"Un peu chaque jour, avec plaisir",w2p:"Séries, ligues et petits objectifs transforment l'apprentissage et l'épargne en une habitude aussi agréable qu'un jeu.",
+w3t:"L'IA fait la partie ennuyeuse",w3p:"Comprendre une dépense dictée ou choisir des questions selon tes lacunes : l'IA se charge du travail fastidieux.",
+w4t:"Tes données restent à toi",w4p:"Nous ne demandons jamais de coordonnées bancaires. Supprime ton compte et tes données quand tu veux, en un geste.",
+cTitle:"Une idée ou une question ?",cSub:"Écris-nous pour un avis, un partenariat ou de l'aide.",
+fPriv:"Politique de confidentialité",fTerms:"Conditions d'utilisation"};
+const ZH={
+navApps:"应用",navWay:"我们的理念",navContact:"联系我们",langHd:"选择语言",
+h1:"寓教于乐、化繁为简的应用",
+lead:"nimustudio 是一家独立移动应用工作室。我们为学习、个人理财和游戏打造简洁、由 AI 驱动的应用：让你每天都想打开。",
+chipEdu:"教育",chipFin:"理财",chipGame:"游戏",chipAi:"AI",btnApps:"我们的应用",btnWrite:"联系我们",
+appsTitle:"我们的应用",
+pTag:"记账与预算管理",
+pF1:"打字或语音，几秒钟就能添加支出和分类。",
+pF2:"为每个分类设置支出上限，快到上限时提醒你。",
+pF3:"追踪你的投资和储蓄目标。",
+pF4:"创建家庭账本，与家人一起管理共同开支。",
+nTag:"KPSS 与 AGS 备考（土耳其语）",
+nF1:"专题测验，每天一道新的每日一题。",
+nF2:"答错的题目会自动变成卡片，通过间隔重复稍后复习。",
+nF3:"图表、地图和阅读理解题，还原真实考试形式。",
+nF4:"和朋友比拼，在联赛中晋级，保持连续打卡。",
+pD:"说出你花了多少钱，剩下的交给 AI。Paraİzi 几秒内记录金额、分类和日期，并在一个页面展示你的预算、上限和目标。",
+nD:"每天学一点，备考 KPSS 和 AGS（土耳其公务员考试）。通过每日一题、专题测验和由错题生成的卡片查漏补缺，与朋友比拼保持动力。",
+getIt:"立即下载",soon:"即将上线",lPriv:"隐私",lTerms:"条款",lDel:"删除账户",
+wayTitle:"我们看重什么",
+wayLead:"从学习到个人理财，从游戏到日常工具：我们打造的每款应用都遵循同样的四条原则。",
+w1t:"专注一件事，并做好",w1p:"每款应用只解决一个问题。没有多余的菜单和设置：打开就知道该做什么。",
+w2t:"每天一点，乐在其中",w2p:"连续打卡、联赛和小目标，让学习和存钱都变成像游戏一样的习惯。",
+w3t:"枯燥的部分交给 AI",w3p:"听懂语音说出的支出、根据薄弱点挑选题目：繁琐的工作由 AI 完成，你只需使用。",
+w4t:"你的数据属于你",w4p:"我们从不索要银行卡或银行信息。随时一键删除你的账户和数据。",
+cTitle:"有想法或问题？",cSub:"欢迎来信反馈、洽谈合作或寻求支持。",
+fPriv:"隐私政策",fTerms:"使用条款"};
+const HI={
+navApps:"ऐप्स",navWay:"हमारा नज़रिया",navContact:"संपर्क",langHd:"भाषा चुनें",
+h1:"सिखाने, आसान बनाने और मनोरंजन करने वाले ऐप्स",
+lead:"nimustudio एक स्वतंत्र मोबाइल ऐप स्टूडियो है। हम पढ़ाई, निजी वित्त और गेम्स के लिए सरल, AI से चलने वाले ऐप्स बनाते हैं: ऐसे ऐप्स जिन्हें आप रोज़ खोलना चाहेंगे।",
+chipEdu:"शिक्षा",chipFin:"वित्त",chipGame:"गेम्स",chipAi:"AI",btnApps:"हमारे ऐप्स",btnWrite:"हमें लिखें",
+appsTitle:"हमारे ऐप्स",
+pTag:"खर्च और बजट ट्रैकिंग",
+pF1:"टाइप करके या बोलकर, सेकंडों में खर्च और कैटेगरी जोड़ें।",
+pF2:"हर कैटेगरी पर खर्च की सीमा तय करें और सीमा के पास पहुँचने पर अलर्ट पाएँ।",
+pF3:"अपने निवेश और बचत लक्ष्यों पर नज़र रखें।",
+pF4:"घर बनाएँ और परिवार के साथ साझा खर्च संभालें।",
+nTag:"KPSS और AGS परीक्षा की तैयारी (तुर्की भाषा में)",
+nF1:"विषयवार क्विज़ और हर दिन एक नया आज का सवाल।",
+nF2:"जिन सवालों में गलती होती है, वे अपने-आप फ़्लैशकार्ड बन जाते हैं, जिन्हें आप बाद में अंतराल पर दोहराते हैं।",
+nF3:"ग्राफ़, नक्शे और गद्यांश वाले सवाल, असली परीक्षा के फ़ॉर्मैट में।",
+nF4:"दोस्तों से मुकाबला करें, लीग में ऊपर चढ़ें, अपनी स्ट्रीक बनाए रखें।",
+pD:"बस बताइए कि आपने कितना खर्च किया, बाकी AI संभाल लेगा। Paraİzi सेकंडों में रकम, कैटेगरी और तारीख दर्ज करता है और आपका बजट, सीमाएँ और लक्ष्य एक ही स्क्रीन पर दिखाता है।",
+nD:"KPSS और AGS (तुर्की की सरकारी नौकरी की परीक्षाएँ) की तैयारी रोज़ थोड़ा-थोड़ा करें। आज के सवाल, विषयवार क्विज़ और अपनी गलतियों से बने कार्ड्स से कमियाँ दूर करें, और दोस्तों से मुकाबला करके प्रेरित रहें।",
+getIt:"अभी पाएँ",soon:"जल्द आ रहा है",lPriv:"गोपनीयता",lTerms:"शर्तें",lDel:"खाता हटाना",
+wayTitle:"हमारे लिए क्या मायने रखता है",
+wayLead:"पढ़ाई से निजी वित्त तक, गेम्स से रोज़मर्रा के टूल्स तक: हमारा हर ऐप इन्हीं चार सिद्धांतों पर चलता है।",
+w1t:"एक काम, अच्छी तरह",w1p:"हर ऐप एक ही समस्या हल करता है। फ़ालतू मेन्यू और सेटिंग्स नहीं: खोलते ही पता चल जाता है कि क्या करना है।",
+w2t:"रोज़ थोड़ा, मज़े के साथ",w2p:"स्ट्रीक, लीग और छोटे लक्ष्य पढ़ाई और बचत दोनों को गेम जैसी आदत बना देते हैं।",
+w3t:"उबाऊ काम AI करता है",w3p:"बोले गए खर्च को समझना या आपकी कमियों के हिसाब से सवाल चुनना: मेहनत वाला काम AI करता है, आपको बस इस्तेमाल करना है।",
+w4t:"आपका डेटा आपका है",w4p:"हम कभी कार्ड या बैंक की जानकारी नहीं माँगते। अपना खाता और डेटा जब चाहें, एक टैप में हटा दें।",
+cTitle:"कोई आइडिया या सवाल है?",cSub:"फ़ीडबैक, साझेदारी या सहायता के लिए हमें लिखें।",
+fPriv:"गोपनीयता नीति",fTerms:"उपयोग की शर्तें"};
+const AR={
+navApps:"التطبيقات",navWay:"نهجنا",navContact:"تواصل معنا",langHd:"اختر اللغة",
+h1:"تطبيقات تُعلِّم وتُبسِّط وتُسلّي",
+lead:"nimustudio استوديو مستقل لتطبيقات الجوال. نطوّر تطبيقات بسيطة مدعومة بالذكاء الاصطناعي في التعليم والتمويل الشخصي والألعاب: تطبيقات سترغب في فتحها كل يوم.",
+chipEdu:"التعليم",chipFin:"المال",chipGame:"الألعاب",chipAi:"الذكاء الاصطناعي",btnApps:"تطبيقاتنا",btnWrite:"راسلنا",
+appsTitle:"تطبيقاتنا",
+pTag:"تتبّع المصاريف والميزانية",
+pF1:"أضف مصاريفك وفئاتها في ثوانٍ، بالكتابة أو بالصوت.",
+pF2:"ضع حدًّا للإنفاق لكل فئة، واحصل على تنبيه قبل أن تبلغه.",
+pF3:"تابع أهدافك في الاستثمار والادخار.",
+pF4:"أنشئ أسرة وأدِر المصاريف المشتركة مع عائلتك.",
+nTag:"التحضير لاختباري KPSS وAGS (باللغة التركية)",
+nF1:"اختبارات حسب الموضوع وسؤال جديد لليوم كل يوم.",
+nF2:"الأسئلة التي تخطئ فيها تتحول تلقائيًا إلى بطاقات تراجعها لاحقًا بالتكرار المتباعد.",
+nF3:"أسئلة بالرسوم البيانية والخرائط والنصوص بصيغة الاختبار الحقيقية.",
+nF4:"نافس أصدقاءك، واصعد في الدوري، وحافظ على سلسلتك.",
+pD:"قل كم أنفقت ودع الذكاء الاصطناعي يتولى الباقي. يسجّل Paraİzi المبلغ والفئة والتاريخ في ثوانٍ، ويعرض ميزانيتك وحدودك وأهدافك في شاشة واحدة.",
+nD:"استعد لاختباري KPSS وAGS (اختبارات التوظيف الحكومي في تركيا) قليلًا كل يوم. سُدّ ثغراتك بسؤال اليوم واختبارات المواضيع وبطاقات مصنوعة من أخطائك، وحافظ على حماسك بمنافسة أصدقائك.",
+getIt:"حمّله من",soon:"قريبًا على",lPriv:"الخصوصية",lTerms:"الشروط",lDel:"حذف الحساب",
+wayTitle:"ما الذي يهمّنا",
+wayLead:"من التعليم إلى التمويل الشخصي، ومن الألعاب إلى أدوات الحياة اليومية: كل تطبيق نطوّره يلتزم بالمبادئ الأربعة نفسها.",
+w1t:"مهمة واحدة بإتقان",w1p:"كل تطبيق يحل مشكلة واحدة. لا قوائم ولا إعدادات زائدة: تعرف ما عليك فعله فور فتحه.",
+w2t:"قليلًا كل يوم، بمتعة",w2p:"السلاسل والدوريات والأهداف الصغيرة تجعل التعلّم والادخار عادة ممتعة كاللعبة.",
+w3t:"الذكاء الاصطناعي يتولى الجزء الممل",w3p:"فهم مصروف قلته بصوتك أو اختيار أسئلة حسب نقاط ضعفك: يتولى الذكاء الاصطناعي العمل المرهق، وما عليك إلا الاستخدام.",
+w4t:"بياناتك ملكك",w4p:"لا نطلب أبدًا بيانات بطاقتك أو حسابك المصرفي. احذف حسابك وبياناتك متى شئت بلمسة واحدة.",
+cTitle:"لديك فكرة أو سؤال؟",cSub:"راسلنا للملاحظات أو الشراكات أو الدعم.",
+fPriv:"سياسة الخصوصية",fTerms:"شروط الاستخدام"};
+const BN={
+navApps:"অ্যাপ",navWay:"আমাদের দৃষ্টিভঙ্গি",navContact:"যোগাযোগ",langHd:"ভাষা বেছে নিন",
+h1:"যে অ্যাপ শেখায়, সহজ করে আর আনন্দ দেয়",
+lead:"nimustudio একটি স্বাধীন মোবাইল অ্যাপ স্টুডিও। আমরা শিক্ষা, ব্যক্তিগত অর্থ আর গেমের জন্য সহজ, AI-চালিত অ্যাপ বানাই: এমন অ্যাপ যা আপনি প্রতিদিন খুলতে চাইবেন।",
+chipEdu:"শিক্ষা",chipFin:"অর্থ",chipGame:"গেম",chipAi:"AI",btnApps:"আমাদের অ্যাপ",btnWrite:"আমাদের লিখুন",
+appsTitle:"আমাদের অ্যাপ",
+pTag:"খরচ ও বাজেট ট্র্যাকিং",
+pF1:"লিখে বা বলে, কয়েক সেকেন্ডে খরচ আর ক্যাটাগরি যোগ করুন।",
+pF2:"প্রতিটি ক্যাটাগরিতে খরচের সীমা ঠিক করুন, সীমার কাছে গেলে সতর্কবার্তা পান।",
+pF3:"আপনার বিনিয়োগ ও সঞ্চয়ের লক্ষ্য ট্র্যাক করুন।",
+pF4:"পরিবার তৈরি করে সবাই মিলে যৌথ খরচ সামলান।",
+nTag:"KPSS ও AGS পরীক্ষার প্রস্তুতি (তুর্কি ভাষায়)",
+nF1:"বিষয়ভিত্তিক কুইজ আর প্রতিদিন একটি নতুন আজকের প্রশ্ন।",
+nF2:"ভুল উত্তর দেওয়া প্রশ্ন নিজে থেকেই ফ্ল্যাশকার্ড হয়ে যায়, পরে ব্যবধান রেখে আবার পড়বেন।",
+nF3:"গ্রাফ, মানচিত্র আর অনুচ্ছেদের প্রশ্ন, আসল পরীক্ষার ধরনে।",
+nF4:"বন্ধুদের সাথে প্রতিযোগিতা করুন, লিগে উঠুন, স্ট্রিক ধরে রাখুন।",
+pD:"কত খরচ করলেন শুধু বলুন, বাকিটা AI সামলাবে। Paraİzi কয়েক সেকেন্ডে পরিমাণ, ক্যাটাগরি আর তারিখ লিখে রাখে, আর আপনার বাজেট, সীমা ও লক্ষ্য এক স্ক্রিনে দেখায়।",
+nD:"KPSS ও AGS (তুরস্কের সরকারি চাকরির পরীক্ষা)-এর জন্য প্রতিদিন একটু করে প্রস্তুতি নিন। আজকের প্রশ্ন, বিষয়ভিত্তিক কুইজ আর আপনার ভুল থেকে তৈরি কার্ড দিয়ে ঘাটতি পূরণ করুন, বন্ধুদের সাথে প্রতিযোগিতা করে অনুপ্রাণিত থাকুন।",
+getIt:"এখনই নিন",soon:"শীঘ্রই আসছে",lPriv:"গোপনীয়তা",lTerms:"শর্তাবলি",lDel:"অ্যাকাউন্ট মুছুন",
+wayTitle:"আমরা যা গুরুত্ব দিই",
+wayLead:"শিক্ষা থেকে ব্যক্তিগত অর্থ, গেম থেকে দৈনন্দিন টুল: আমাদের প্রতিটি অ্যাপ একই চারটি নীতি মেনে চলে।",
+w1t:"একটি কাজ, ভালোভাবে",w1p:"প্রতিটি অ্যাপ একটিই সমস্যার সমাধান করে। বাড়তি মেনু বা সেটিংস নেই: খুললেই বুঝবেন কী করতে হবে।",
+w2t:"প্রতিদিন একটু, আনন্দের সাথে",w2p:"স্ট্রিক, লিগ আর ছোট লক্ষ্য শেখা ও সঞ্চয় দুটোকেই খেলার মতো অভ্যাসে পরিণত করে।",
+w3t:"একঘেয়ে কাজটা AI করে",w3p:"মুখে বলা খরচ বোঝা বা আপনার দুর্বলতা অনুযায়ী প্রশ্ন বাছাই: খাটুনির কাজ AI করে, আপনি শুধু ব্যবহার করবেন।",
+w4t:"আপনার ডেটা আপনারই",w4p:"আমরা কখনো কার্ড বা ব্যাংকের তথ্য চাই না। যখন খুশি এক ট্যাপে অ্যাকাউন্ট ও ডেটা মুছে ফেলুন।",
+cTitle:"কোনো আইডিয়া বা প্রশ্ন আছে?",cSub:"মতামত, অংশীদারিত্ব বা সহায়তার জন্য আমাদের লিখুন।",
+fPriv:"গোপনীয়তা নীতি",fTerms:"ব্যবহারের শর্তাবলি"};
+const PT={
+navApps:"Apps",navWay:"Nossa abordagem",navContact:"Contato",langHd:"Escolha o idioma",
+h1:"Apps que ensinam, simplificam e divertem",
+lead:"A nimustudio é um estúdio independente de apps para celular. Criamos apps simples, com IA, para aprendizado, finanças pessoais e jogos: daqueles que você vai querer abrir todo dia.",
+chipEdu:"Educação",chipFin:"Finanças",chipGame:"Jogos",chipAi:"IA",btnApps:"Nossos apps",btnWrite:"Fale conosco",
+appsTitle:"Nossos apps",
+pTag:"Controle de gastos e orçamento",
+pF1:"Adicione gastos e categorias em segundos, digitando ou por voz.",
+pF2:"Defina limites de gasto por categoria e receba um aviso antes de atingi-los.",
+pF3:"Acompanhe suas metas de investimento e poupança.",
+pF4:"Crie uma casa e gerencie os gastos compartilhados com a família.",
+nTag:"Preparação para KPSS e AGS (em turco)",
+nF1:"Simulados por tema e uma nova pergunta do dia, todos os dias.",
+nF2:"As questões que você erra viram flashcards automaticamente, para revisar depois com repetição espaçada.",
+nF3:"Questões com gráficos, mapas e interpretação de texto no formato real da prova.",
+nF4:"Desafie amigos, suba na liga e mantenha sua sequência.",
+pD:"Diga quanto gastou e deixe o resto com a IA. O Paraİzi registra o valor, a categoria e a data em segundos, e mostra seu orçamento, limites e metas em uma só tela.",
+nD:"Prepare-se um pouco todo dia para o KPSS e o AGS, os concursos públicos da Turquia. Feche suas lacunas com a pergunta do dia, simulados por tema e cartões criados a partir dos seus erros, e mantenha a motivação desafiando amigos.",
+getIt:"Disponível no",soon:"Em breve na",lPriv:"Privacidade",lTerms:"Termos",lDel:"Excluir conta",
+wayTitle:"O que valorizamos",
+wayLead:"Do aprendizado às finanças pessoais, dos jogos às ferramentas do dia a dia: todo app que criamos segue os mesmos quatro princípios.",
+w1t:"Uma tarefa, bem feita",w1p:"Cada app resolve um único problema. Sem menus e configurações desnecessários: você sabe o que fazer assim que abre.",
+w2t:"Um pouco por dia, com prazer",w2p:"Sequências, ligas e pequenas metas transformam estudar e poupar em um hábito que parece jogo.",
+w3t:"A IA faz a parte chata",w3p:"Entender um gasto falado ou escolher questões de acordo com suas lacunas: a IA cuida do trabalho pesado, e você só usa.",
+w4t:"Seus dados são seus",w4p:"Nunca pedimos dados de cartão ou banco. Exclua sua conta e seus dados quando quiser, com um toque.",
+cTitle:"Tem uma ideia ou uma dúvida?",cSub:"Escreva para nós para feedback, parcerias ou suporte.",
+fPriv:"Política de Privacidade",fTerms:"Termos de Uso"};
+const RU={
+navApps:"Приложения",navWay:"Наш подход",navContact:"Контакты",langHd:"Выберите язык",
+h1:"Приложения, которые учат, упрощают и развлекают",
+lead:"nimustudio — независимая студия мобильных приложений. Мы создаём простые приложения на основе ИИ для учёбы, личных финансов и игр: такие, которые хочется открывать каждый день.",
+chipEdu:"Обучение",chipFin:"Финансы",chipGame:"Игры",chipAi:"ИИ",btnApps:"Наши приложения",btnWrite:"Написать нам",
+appsTitle:"Наши приложения",
+pTag:"Учёт расходов и бюджета",
+pF1:"Добавляйте расходы и категории за секунды, текстом или голосом.",
+pF2:"Задайте лимиты расходов по категориям и получайте предупреждение заранее.",
+pF3:"Следите за целями по инвестициям и накоплениям.",
+pF4:"Создайте семейный бюджет и управляйте общими расходами вместе с близкими.",
+nTag:"Подготовка к KPSS и AGS (на турецком)",
+nF1:"Тесты по темам и новый вопрос дня каждый день.",
+nF2:"Вопросы с ошибками автоматически становятся карточками, которые вы повторите позже по системе интервальных повторений.",
+nF3:"Вопросы с графиками, картами и текстами в формате настоящего экзамена.",
+nF4:"Соревнуйтесь с друзьями, поднимайтесь в лиге и не прерывайте серию.",
+pD:"Просто скажите, сколько потратили, а остальное сделает ИИ. Paraİzi за секунды записывает сумму, категорию и дату и показывает бюджет, лимиты и цели на одном экране.",
+nD:"Готовьтесь к KPSS и AGS (экзаменам на госслужбу в Турции) понемногу каждый день. Закрывайте пробелы с вопросом дня, тестами по темам и карточками из ваших ошибок, а соревнование с друзьями поможет не терять мотивацию.",
+getIt:"Доступно в",soon:"Скоро в",lPriv:"Конфиденциальность",lTerms:"Условия",lDel:"Удаление аккаунта",
+wayTitle:"Что для нас важно",
+wayLead:"От учёбы до личных финансов, от игр до повседневных инструментов: каждое наше приложение следует одним и тем же четырём принципам.",
+w1t:"Одна задача, но хорошо",w1p:"Каждое приложение решает одну проблему. Никаких лишних меню и настроек: открыв его, вы сразу понимаете, что делать.",
+w2t:"Понемногу каждый день, с удовольствием",w2p:"Серии, лиги и небольшие цели превращают учёбу и накопления в привычку, похожую на игру.",
+w3t:"Скучную часть берёт на себя ИИ",w3p:"Понять расход, сказанный голосом, или подобрать вопросы по вашим пробелам: рутину выполняет ИИ, а вам остаётся только пользоваться.",
+w4t:"Ваши данные остаются вашими",w4p:"Мы никогда не запрашиваем данные карты или банка. Удалите аккаунт и данные в любой момент одним касанием.",
+cTitle:"Есть идея или вопрос?",cSub:"Пишите нам: отзывы, сотрудничество или поддержка.",
+fPriv:"Политика конфиденциальности",fTerms:"Условия использования"};
+const ID={
+navApps:"Aplikasi",navWay:"Pendekatan kami",navContact:"Kontak",langHd:"Pilih bahasa",
+h1:"Aplikasi yang mendidik, memudahkan, dan menghibur",
+lead:"nimustudio adalah studio aplikasi seluler independen. Kami membuat aplikasi sederhana bertenaga AI untuk belajar, keuangan pribadi, dan game: aplikasi yang ingin kamu buka setiap hari.",
+chipEdu:"Edukasi",chipFin:"Keuangan",chipGame:"Game",chipAi:"AI",btnApps:"Aplikasi kami",btnWrite:"Hubungi kami",
+appsTitle:"Aplikasi kami",
+pTag:"Pencatat pengeluaran dan anggaran",
+pF1:"Tambahkan pengeluaran dan kategori dalam hitungan detik, dengan mengetik atau suara.",
+pF2:"Atur batas pengeluaran per kategori dan dapatkan peringatan sebelum mencapainya.",
+pF3:"Pantau target investasi dan tabunganmu.",
+pF4:"Buat rumah tangga dan kelola pengeluaran bersama keluarga.",
+nTag:"Persiapan ujian KPSS & AGS (dalam bahasa Turki)",
+nF1:"Kuis per topik dan soal hari ini yang baru setiap hari.",
+nF2:"Soal yang kamu jawab salah otomatis menjadi kartu belajar untuk diulang nanti dengan pengulangan berjarak.",
+nF3:"Soal grafik, peta, dan bacaan dengan format ujian sebenarnya.",
+nF4:"Bersaing dengan teman, naik liga, dan jaga runtutanmu.",
+pD:"Sebutkan pengeluaranmu, biar AI yang mengurus sisanya. Paraİzi mencatat jumlah, kategori, dan tanggal dalam hitungan detik, serta menampilkan anggaran, batas, dan targetmu dalam satu layar.",
+nD:"Persiapkan diri untuk KPSS dan AGS (ujian pegawai negeri di Turki) sedikit demi sedikit setiap hari. Tutup kekuranganmu dengan soal hari ini, kuis per topik, dan kartu dari kesalahanmu, dan tetap semangat dengan bersaing bersama teman.",
+getIt:"Dapatkan di",soon:"Segera hadir di",lPriv:"Privasi",lTerms:"Ketentuan",lDel:"Hapus akun",
+wayTitle:"Yang kami pedulikan",
+wayLead:"Dari belajar hingga keuangan pribadi, dari game hingga alat sehari-hari: setiap aplikasi yang kami buat mengikuti empat prinsip yang sama.",
+w1t:"Satu tugas, dikerjakan dengan baik",w1p:"Setiap aplikasi menyelesaikan satu masalah. Tanpa menu dan pengaturan berlebihan: begitu dibuka, kamu langsung tahu harus apa.",
+w2t:"Sedikit setiap hari, dengan senang",w2p:"Runtutan, liga, dan target kecil mengubah belajar dan menabung menjadi kebiasaan yang terasa seperti game.",
+w3t:"AI mengerjakan bagian yang membosankan",w3p:"Memahami pengeluaran yang diucapkan atau memilih soal sesuai kekuranganmu: AI menangani pekerjaan yang melelahkan, kamu tinggal memakai.",
+w4t:"Datamu tetap milikmu",w4p:"Kami tidak pernah meminta data kartu atau bank. Hapus akun dan datamu kapan saja dengan satu ketukan.",
+cTitle:"Punya ide atau pertanyaan?",cSub:"Tulis kepada kami untuk masukan, kerja sama, atau bantuan.",
+fPriv:"Kebijakan Privasi",fTerms:"Ketentuan Penggunaan"};
+/* Demo metinleri: anahtar İngilizce metindir; T() ilk beş dilde argümanları, diğerlerinde bu tabloyu kullanır. */
+const EXK=["{v} left","November spending","Budget","Recent","Supermarket","Groceries","Fuel","Transport","Electricity","Bills","Coffee, eight fifty","Coffee","Food & drink","Categories","Fun","Personal","New","Add a category called Pets","Pets","Almost at your limit","{f}{p}","Monthly limits","Goals","done","House down payment","Gold purchase","Investment","You","Household · Home","Shared this month","Latest in household","Gas bill","Farmers market","Added by Ayşe","Voice expenses","Voice categories","Spending limits","Investment goals","Household","Question of the day","Mistakes become flashcards","Review later","Chart questions","Map questions","Reading passages","Just say it, AI logs it. Voice expense tracking & budget."];
+const EXV={
+zh:["剩余 {v}","11月支出","预算","最近支出","超市","食品杂货","加油","交通","电费","账单","咖啡四十二块五","咖啡","餐饮","分类","娱乐","个人","新建","添加一个宠物分类","宠物","快到上限了","你已用掉{f}上限的 {p}。","每月上限","目标","已完成","买房首付","购买黄金","投资","你","家庭 · 我家","本月共同支出","家庭最新记录","燃气费","菜市场","由 Ayşe 添加","语音记账","语音添加分类","支出上限","投资目标","家庭账本","每日一题","错题变卡片","稍后复习","图表题","地图题","阅读理解","说一声，AI 帮你记账。语音记账与预算管理。"],
+hi:["{v} बाकी","नवंबर का खर्च","बजट","हाल के खर्च","सुपरमार्केट","किराना","पेट्रोल","यातायात","बिजली","बिल","कॉफ़ी, एक सौ सत्तर रुपये","कॉफ़ी","खान-पान","कैटेगरी","मनोरंजन","निजी","नई","पालतू जानवर नाम की कैटेगरी जोड़ो","पालतू जानवर","सीमा के करीब","आपने {f} सीमा का {p} इस्तेमाल कर लिया है।","मासिक सीमाएँ","लक्ष्य","पूरा","घर का डाउन पेमेंट","सोने की खरीद","निवेश","आप","घर · परिवार","इस महीने साझा खर्च","घर में हाल ही में जोड़े गए","गैस बिल","सब्ज़ी मंडी","Ayşe ने जोड़ा","आवाज़ से खर्च","आवाज़ से कैटेगरी","खर्च की सीमा","निवेश लक्ष्य","घर-परिवार","आज का सवाल","गलतियाँ बनें फ़्लैशकार्ड","बाद में दोहराएँ","ग्राफ़ वाले सवाल","नक्शे वाले सवाल","गद्यांश वाले सवाल","बस बोलिए, AI दर्ज कर लेगा। आवाज़ से खर्च और बजट।"],
+ar:["متبقٍّ {v}","مصاريف نوفمبر","الميزانية","أحدث المصاريف","السوبرماركت","البقالة","الوقود","المواصلات","الكهرباء","الفواتير","قهوة بسبعة عشر ريالًا","قهوة","الطعام والشراب","الفئات","الترفيه","شخصي","جديدة","أضف فئة باسم الحيوانات الأليفة","الحيوانات الأليفة","اقتربت من الحد","استخدمت {p} من حد {f}.","الحدود الشهرية","الأهداف","مكتمل","دفعة أولى للمنزل","شراء ذهب","استثمار","أنت","الأسرة · المنزل","المشترك هذا الشهر","أحدث ما أُضيف للأسرة","فاتورة الغاز","سوق الخضار","أضافته Ayşe","المصاريف بالصوت","الفئات بالصوت","حدود الإنفاق","أهداف الاستثمار","الأسرة","سؤال اليوم","الأخطاء تصبح بطاقات","راجع لاحقًا","أسئلة الرسوم البيانية","أسئلة الخرائط","فهم المقروء","قلها، والذكاء الاصطناعي يسجّلها. تتبّع المصاريف بالصوت والميزانية."],
+bn:["{v} বাকি","নভেম্বরের খরচ","বাজেট","সাম্প্রতিক খরচ","সুপারমার্কেট","মুদি","জ্বালানি","যাতায়াত","বিদ্যুৎ","বিল","কফি, একশো সত্তর টাকা","কফি","খাবার-দাবার","ক্যাটাগরি","বিনোদন","ব্যক্তিগত","নতুন","পোষা প্রাণী নামে ক্যাটাগরি যোগ করো","পোষা প্রাণী","সীমার কাছাকাছি","আপনি {f} সীমার {p} ব্যবহার করেছেন।","মাসিক সীমা","লক্ষ্য","সম্পন্ন","বাড়ির ডাউন পেমেন্ট","সোনা কেনা","বিনিয়োগ","আপনি","পরিবার · বাড়ি","এই মাসের যৌথ খরচ","পরিবারে সর্বশেষ যোগ","গ্যাস বিল","কাঁচাবাজার","Ayşe যোগ করেছেন","ভয়েসে খরচ","ভয়েসে ক্যাটাগরি","খরচের সীমা","বিনিয়োগ লক্ষ্য","পরিবার","আজকের প্রশ্ন","ভুল হয় ফ্ল্যাশকার্ড","পরে আবার পড়ুন","গ্রাফের প্রশ্ন","মানচিত্রের প্রশ্ন","অনুচ্ছেদের প্রশ্ন","শুধু বলুন, AI লিখে রাখবে। ভয়েসে খরচ আর বাজেট।"],
+pt:["{v} restantes","Gastos de novembro","Orçamento","Recentes","Supermercado","Mercado","Combustível","Transporte","Luz","Contas","Café, dezessete reais","Café","Alimentação","Categorias","Lazer","Pessoal","Nova","Adicione uma categoria chamada Pets","Pets","Quase no limite","Você já usou {p} do limite de {f}.","Limites mensais","Metas","concluído","Entrada da casa","Compra de ouro","Investimento","Você","Casa · Família","Compartilhado no mês","Últimos da casa","Conta de gás","Feira","Adicionado por Ayşe","Gastos por voz","Categorias por voz","Limites de gasto","Metas de investimento","Casa","Pergunta do dia","Erros viram flashcards","Revise depois","Questões com gráficos","Questões com mapas","Interpretação de texto","É só falar, a IA registra. Gastos por voz e orçamento."],
+ru:["осталось {v}","Расходы за ноябрь","Бюджет","Последние","Супермаркет","Продукты","Топливо","Транспорт","Электричество","Счета","Кофе, сто семьдесят рублей","Кофе","Еда и напитки","Категории","Досуг","Личное","Новая","Добавь категорию Питомцы","Питомцы","Лимит почти исчерпан","Вы израсходовали {p} лимита «{f}».","Лимиты на месяц","Цели","выполнено","Первый взнос за квартиру","Покупка золота","Инвестиции","Вы","Семья · Дом","Общие за месяц","Недавно в семье","Газ","Рынок","Добавила Ayşe","Расходы голосом","Категории голосом","Лимиты расходов","Инвестиционные цели","Семья","Вопрос дня","Ошибки становятся карточками","Повторить позже","Вопросы с графиками","Вопросы с картами","Работа с текстом","Скажите, и ИИ всё запишет. Расходы голосом и бюджет."],
+id:["sisa {v}","Pengeluaran November","Anggaran","Terbaru","Supermarket","Belanja dapur","Bensin","Transportasi","Listrik","Tagihan","Kopi, tiga puluh empat ribu","Kopi","Makan & minum","Kategori","Hiburan","Pribadi","Baru","Tambah kategori Hewan peliharaan","Hewan peliharaan","Hampir mencapai batas","Kamu sudah memakai {p} dari batas {f}.","Batas bulanan","Target","tercapai","Uang muka rumah","Beli emas","Investasi","Kamu","Rumah tangga · Rumah","Bersama bulan ini","Terbaru di rumah tangga","Tagihan gas","Pasar","Ditambahkan oleh Ayşe","Catat dengan suara","Kategori dengan suara","Batas pengeluaran","Target investasi","Rumah tangga","Soal hari ini","Kesalahan jadi kartu","Ulangi nanti","Soal grafik","Soal peta","Soal bacaan","Cukup ucapkan, AI mencatatnya. Catat pengeluaran & anggaran."]};
 const TRD={};
 document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(!(k in TRD))TRD[k]=el.textContent});
-const DICT={tr:TRD,en:EN};
+const DICT={tr:TRD,en:EN,de:DE,es:ES,fr:FR,zh:ZH,hi:HI,ar:AR,bn:BN,pt:PT,ru:RU,id:ID};
 const SUPPORTED=Object.keys(DICT);
 let LANG='tr';
-const T=(tr,en)=>LANG==='en'?en:tr;
+const LANGS=['tr','en','de','es','fr'];
+const EX={};for(const L in EXV)EX[L]=Object.fromEntries(EXK.map((k,i)=>[k,EXV[L][i]]));
+const T=(...a)=>{const i=LANGS.indexOf(LANG);return i>-1?(a[i]??a[1]??a[0]):(EX[LANG]?.[a[1]]??a[1])};
+const X=k=>EX[LANG]?.[k];
 const lb=document.getElementById('langBtn'),lm=document.getElementById('langMenu'),cur=document.getElementById('langCur');
 const opts=[...lm.querySelectorAll('[role=option]')];
 let restartDemos=()=>{};
 function detect(){
   try{const s=localStorage.getItem('nimu-dil');if(SUPPORTED.includes(s))return s}catch(e){}
   const list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'tr'];
-  for(const l of list){const c=String(l).slice(0,2).toLowerCase();if(SUPPORTED.includes(c))return c}
+  for(const l of list){let c=String(l).slice(0,2).toLowerCase();if(c==='in')c='id';if(SUPPORTED.includes(c))return c}
   return 'en';
 }
 function apply(lang){
@@ -459,9 +767,10 @@ function apply(lang){
   const d=DICT[lang]||TRD;
   document.querySelectorAll('[data-i18n]').forEach(el=>{const t=d[el.dataset.i18n];if(t)el.textContent=t});
   document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   cur.textContent=lang.toUpperCase();
   const f=document.getElementById('pzFeat');
-  if(f){f.src=lang==='en'?'assets/paraizi/feature-en.jpg':'assets/paraizi/feature.jpg';f.alt=lang==='en'?'Paraİzi: Just say it, AI logs it. Voice expense tracking & budget.':'Paraİzi: Söyle, yapay zeka kaydetsin. Sesli harcama takibi ve bütçe.'}
+  if(f){f.src='assets/paraizi/'+(lang==='tr'?'feature.jpg':'feature-'+lang+'.jpg');f.alt='Paraİzi: '+T('Söyle, yapay zeka kaydetsin. Sesli harcama takibi ve bütçe.','Just say it, AI logs it. Voice expense tracking & budget.','Einfach sagen, die KI erfasst es. Ausgaben per Sprache & Budget.','Dilo y la IA lo registra. Gastos por voz y presupuesto.',"Dites-le, l'IA l'enregistre. Dépenses à la voix & budget.")}
   opts.forEach(o=>o.setAttribute('aria-selected',o.dataset.v===lang?'true':'false'));
 }
 function openMenu(o){
@@ -497,8 +806,11 @@ document.getElementById('tema').addEventListener('click',()=>{
 /* ================= Demo altyapısı ================= */
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nf=n=>n.toLocaleString(LANG==='en'?'en-US':'tr-TR');
-const tl=n=>LANG==='en'?'$'+(n/10).toLocaleString('en-US',{minimumFractionDigits:n%10?2:0,maximumFractionDigits:2}):'₺'+n.toLocaleString('tr-TR');
+/* Tutarlar TL cinsinden yazılır; diğer dillerde gerçekçi kalsın diye 10'a bölünür. */
+const CUR={tr:['tr-TR','TRY',1],en:['en-US','USD',10],de:['de-DE','EUR',10],es:['es-ES','EUR',10],fr:['fr-FR','EUR',10],
+  zh:['zh-CN','CNY',2],hi:['hi-IN','INR',.5],ar:['ar-SA','SAR',5],bn:['bn-BD','BDT',.5],pt:['pt-BR','BRL',5],ru:['ru-RU','RUB',.5],id:['id-ID','IDR',.0025]};
+const tl=n=>{const [loc,c,k]=CUR[LANG]||CUR.en,v=Math.round(n/k*100)/100;return new Intl.NumberFormat(loc,{style:'currency',currency:c,minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}).format(v)};
+const pct=n=>LANG==='tr'?'%'+n:LANG==='en'?n+'%':['de','es','fr'].includes(LANG)?n+'\u00a0%':new Intl.NumberFormat((CUR[LANG]||CUR.en)[0],{style:'percent'}).format(n/100);
 let gen=0,visible=true;
 new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe($('stage'));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -556,38 +868,40 @@ const row=(k,col,name,sub,amt,isNew)=>`<div class="row${isNew?' new':''}">${ic(k
 
 async function p1(g){ /* sesle harcama */
   const B=8000,S=4250;
+  const left=v=>X('{v} left')?.replace('{v}',tl(v))??tl(v)+' '+T('kaldı','left','übrig','disponibles','restants');
   const q=mount($('pzBox'),`
-    <div class="card"><div class="mut">${T('Kasım harcaması','November spending')}</div>
+    <div class="card"><div class="mut">${T('Kasım harcaması','November spending','Ausgaben im November','Gastos de noviembre','Dépenses de novembre')}</div>
     <div class="big num" data-t>${tl(S)}</div><div class="bar"><i data-b style="width:${S/B*100}%"></i></div>
-    <div class="mut" style="display:flex;justify-content:space-between;margin-top:6px"><span>${T('Bütçe','Budget')} ${tl(B)}</span><span data-l>${tl(B-S)} ${T('kaldı','left')}</span></div></div>
-    <div class="mut" style="margin:12px 2px 6px;font-weight:600">${T('Son harcamalar','Recent')}</div>
-    <div data-list>${row('cart',C.market,'Market',T('Market','Groceries'),tl(640))}${row('fuel',C.road,T('Akaryakıt','Fuel'),T('Ulaşım','Transport'),tl(1200))}${row('bolt',C.bill,T('Elektrik','Electricity'),T('Faturalar','Bills'),tl(415))}</div>
+    <div class="mut" style="display:flex;justify-content:space-between;margin-top:6px"><span>${T('Bütçe','Budget','Budget','Presupuesto','Budget')} ${tl(B)}</span><span data-l>${left(B-S)}</span></div></div>
+    <div class="mut" style="margin:12px 2px 6px;font-weight:600">${T('Son harcamalar','Recent','Letzte Ausgaben','Recientes','Récentes')}</div>
+    <div data-list>${row('cart',C.market,T('Market','Supermarket','Supermarkt','Supermercado','Supermarché'),T('Market','Groceries','Lebensmittel','Alimentación','Courses'),tl(640))}${row('fuel',C.road,T('Akaryakıt','Fuel','Tanken','Gasolina','Carburant'),T('Ulaşım','Transport','Mobilität','Transporte','Transport'),tl(1200))}${row('bolt',C.bill,T('Elektrik','Electricity','Strom','Luz','Électricité'),T('Faturalar','Bills','Rechnungen','Facturas','Factures'),tl(415))}</div>
     ${voiceUI()}`);
   await wait(1100,g);
-  await speak(q,T('Kahve seksen beş lira','Coffee, eight fifty'),g);
-  q('[data-list]').insertAdjacentHTML('afterbegin',row('cup',C.food,T('Kahve','Coffee'),T('Yeme-içme','Food & drink'),tl(85),true));
+  await speak(q,T('Kahve seksen beş lira','Coffee, eight fifty','Kaffee, acht fünfzig','Café, ocho cincuenta','Un café, huit cinquante'),g);
+  q('[data-list]').insertAdjacentHTML('afterbegin',row('cup',C.food,T('Kahve','Coffee','Kaffee','Café','Café'),T('Yeme-içme','Food & drink','Essen & Trinken','Comida y bebida','Restauration'),tl(85),true));
   tween(700,p=>{q('[data-t]').textContent=tl(Math.round(S+85*p))});
   q('[data-b]').style.width=((S+85)/B*100)+'%';
-  q('[data-l]').textContent=tl(B-S-85)+' '+T('kaldı','left');
+  q('[data-l]').textContent=left(B-S-85);
   await wait(2300,g);
 }
 async function p2(g){ /* sesle kategori */
   const cat=(k,col,n,isNew)=>`<div class="cat${isNew?' new':''}">${ic(k,col)}<span>${n}${isNew?'<span class="ai">AI</span>':''}</span></div>`;
   const q=mount($('pzBox'),`
-    <div class="ttl">${T('Kategoriler','Categories')}</div>
-    <div class="cats" data-c>${cat('cart',C.market,'Market')}${cat('fuel',C.road,T('Ulaşım','Transport'))}${cat('bolt',C.bill,T('Faturalar','Bills'))}${cat('cup',C.food,T('Yeme-içme','Food & drink'))}${cat('film',C.fun,T('Eğlence','Fun'))}${cat('user',C.me,T('Kişisel','Personal'))}<div class="cat add" data-add>+ ${T('Yeni','New')}</div></div>
+    <div class="ttl">${T('Kategoriler','Categories','Kategorien','Categorías','Catégories')}</div>
+    <div class="cats" data-c>${cat('cart',C.market,T('Market','Groceries','Lebensmittel','Alimentación','Courses'))}${cat('fuel',C.road,T('Ulaşım','Transport','Mobilität','Transporte','Transport'))}${cat('bolt',C.bill,T('Faturalar','Bills','Rechnungen','Facturas','Factures'))}${cat('cup',C.food,T('Yeme-içme','Food & drink','Essen & Trinken','Comida y bebida','Restauration'))}${cat('film',C.fun,T('Eğlence','Fun','Freizeit','Ocio','Loisirs'))}${cat('user',C.me,T('Kişisel','Personal','Persönlich','Personal','Perso'))}<div class="cat add" data-add>+ ${T('Yeni','New','Neu','Nueva','Nouvelle')}</div></div>
     ${voiceUI()}`);
   await wait(1000,g);
-  await speak(q,T('Evcil hayvan diye kategori ekle','Add a category called Pets'),g);
-  q('[data-add]').insertAdjacentHTML('beforebegin',cat('paw',C.pet,T('Evcil hayvan','Pets'),true));
+  await speak(q,T('Evcil hayvan diye kategori ekle','Add a category called Pets','Füge die Kategorie Haustiere hinzu','Añade una categoría llamada Mascotas','Ajoute une catégorie Animaux'),g);
+  q('[data-add]').insertAdjacentHTML('beforebegin',cat('paw',C.pet,T('Evcil hayvan','Pets','Haustiere','Mascotas','Animaux'),true));
   await wait(2400,g);
 }
 async function p3(g){ /* harcama limiti */
   const lim=(n,used,max,key)=>`<div class="card lim"><div class="lim-h">${n}<span ${key?'data-u':''}>${tl(used)} / ${tl(max)}</span></div><div class="bar"><i ${key?'data-b':''} style="width:${used/max*100}%"></i></div></div>`;
+  const food=T('Yeme-içme','Food & drink','Essen & Trinken','Comida y bebida','Restauration');
   const q=mount($('pzBox'),`
-    <div class="notif" data-n>${ic('bell','#BF4D43')}<span><b>${T('Limite yaklaştın','Almost at your limit')}</b>${T("Yeme-içme limitinin %96'sını kullandın.","You've used 96% of your Food & drink limit.")}</span></div>
-    <div class="ttl">${T('Aylık limitler','Monthly limits')}</div>
-    ${lim(T('Yeme-içme','Food & drink'),1640,2000,1)}${lim(T('Ulaşım','Transport'),1440,3200)}${lim(T('Eğlence','Fun'),540,900)}${lim('Market',2100,4000)}`);
+    <div class="notif" data-n>${ic('bell','#BF4D43')}<span><b>${T('Limite yaklaştın','Almost at your limit','Limit fast erreicht','Casi en tu límite','Plafond presque atteint')}</b>${X('{f}{p}')?.replace('{p}',pct(96)).replace('{f}',food)??T(`${food} limitinin ${pct(96)}'sını kullandın.`,`You've used ${pct(96)} of your ${food} limit.`,`Du hast ${pct(96)} deines Limits für ${food} genutzt.`,`Has usado el ${pct(96)} de tu límite de ${food}.`,`Tu as utilisé ${pct(96)} de ton plafond ${food}.`)}</span></div>
+    <div class="ttl">${T('Aylık limitler','Monthly limits','Monatliche Limits','Límites mensuales','Plafonds mensuels')}</div>
+    ${lim(food,1640,2000,1)}${lim(T('Ulaşım','Transport','Mobilität','Transporte','Transport'),1440,3200)}${lim(T('Eğlence','Fun','Freizeit','Ocio','Loisirs'),540,900)}${lim(T('Market','Groceries','Lebensmittel','Alimentación','Courses'),2100,4000)}`);
   await wait(1200,g);
   const b=q('[data-b]');b.style.width='96%';b.style.background='#BF4D43';
   tween(900,p=>{q('[data-u]').textContent=tl(Math.round(1640+280*p))+' / '+tl(2000)});
@@ -598,44 +912,45 @@ async function p3(g){ /* harcama limiti */
 async function p4(g){ /* yatırım hedefi */
   const R=60,CIRC=2*Math.PI*R,G=150000,S=84000,A=12000;
   const q=mount($('pzBox'),`
-    <div class="ttl">${T('Hedefler','Goals')}</div>
+    <div class="ttl">${T('Hedefler','Goals','Ziele','Objetivos','Objectifs')}</div>
     <div class="card" style="text-align:center">
       <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="#F0EEE6" stroke-width="12"/><circle data-r cx="75" cy="75" r="${R}" fill="none" stroke="#7A9E7E" stroke-width="12" stroke-linecap="round" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC*(1-S/G)}"/></svg>
-      <span><b data-p>%${Math.round(S/G*100)}</b><span class="mut">${T('tamamlandı','done')}</span></span></div>
-      <b style="font:700 16px Newsreader,Georgia,serif">${T('Ev peşinatı','House down payment')}</b>
+      <span><b data-p>${pct(Math.round(S/G*100))}</b><span class="mut">${T('tamamlandı','done','erreicht','completado','atteint')}</span></span></div>
+      <b style="font:700 16px Newsreader,Georgia,serif">${T('Ev peşinatı','House down payment','Eigenkapital fürs Haus','Entrada para la casa','Apport pour la maison')}</b>
       <div class="mut num" data-s>${tl(S)} / ${tl(G)}</div>
     </div>
     <div style="margin-top:8px" data-list></div>`);
   await wait(1200,g);
-  q('[data-list]').insertAdjacentHTML('afterbegin',row('coin','#7A9E7E',T('Altın alımı','Gold purchase'),T('Yatırım','Investment'),'+'+tl(A),true));
-  tween(1000,p=>{const v=S+A*p;q('[data-r]').setAttribute('stroke-dashoffset',CIRC*(1-v/G));q('[data-p]').textContent='%'+Math.round(v/G*100);q('[data-s]').textContent=tl(Math.round(v))+' / '+tl(G)});
+  q('[data-list]').insertAdjacentHTML('afterbegin',row('coin','#7A9E7E',T('Altın alımı','Gold purchase','Goldkauf','Compra de oro',"Achat d'or"),T('Yatırım','Investment','Investition','Inversión','Investissement'),'+'+tl(A),true));
+  tween(1000,p=>{const v=S+A*p;q('[data-r]').setAttribute('stroke-dashoffset',CIRC*(1-v/G));q('[data-p]').textContent=pct(Math.round(v/G*100));q('[data-s]').textContent=tl(Math.round(v))+' / '+tl(G)});
   await wait(2600,g);
 }
 async function p5(g){ /* hane */
-  const M=[{n:T('Sen','You'),c:'#D97757',v:2650},{n:'Ayşe',c:'#61758A',v:2210},{n:'Emre',c:'#7A9E7E',v:1620}];
+  const you=T('Sen','You','Du','Tú','Toi');
+  const M=[{n:you,c:'#D97757',v:2650},{n:'Ayşe',c:'#61758A',v:2210},{n:'Emre',c:'#7A9E7E',v:1620}];
   const mb=(m,i)=>`<div class="mb"><span>${m.n}</span><div class="bar"><i ${i===1?'data-b':''} style="width:${m.v/3000*100}%;background:${m.c}"></i></div><span ${i===1?'data-v':''}>${tl(m.v)}</span></div>`;
   const tot=M.reduce((s,m)=>s+m.v,0),ADD=520;
   const q=mount($('pzBox'),`
-    <div class="ttl">${T('Hane · Ev','Household · Home')}</div>
+    <div class="ttl">${T('Hane · Ev','Household · Home','Haushalt · Zuhause','Hogar · Casa','Foyer · Maison')}</div>
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center"><span class="mut">${T('Bu ay ortak harcama','Shared this month')}</span><div class="avs">${M.map(m=>`<span style="background:${m.c}">${m.n[0]}</span>`).join('')}</div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="mut">${T('Bu ay ortak harcama','Shared this month','Gemeinsam diesen Monat','Compartido este mes','Commun ce mois-ci')}</span><div class="avs">${M.map(m=>`<span style="background:${m.c}">${m.n[0]}</span>`).join('')}</div></div>
       <div class="big num" style="margin:0 0 4px" data-t>${tl(tot)}</div>
       ${M.map(mb).join('')}
     </div>
-    <div class="mut" style="margin:12px 2px 6px;font-weight:600">${T('Hanede son eklenenler','Latest in household')}</div>
-    <div data-list>${row('bolt',C.bill,T('Doğalgaz','Gas bill'),'Emre',tl(780))}${row('cup',C.food,T('Pazar','Farmers market'),T('Sen','You'),tl(340))}</div>`);
+    <div class="mut" style="margin:12px 2px 6px;font-weight:600">${T('Hanede son eklenenler','Latest in household','Zuletzt im Haushalt','Lo último en el hogar','Derniers ajouts du foyer')}</div>
+    <div data-list>${row('bolt',C.bill,T('Doğalgaz','Gas bill','Gasrechnung','Gas','Gaz'),'Emre',tl(780))}${row('cup',C.food,T('Pazar','Farmers market','Wochenmarkt','Mercado','Marché'),you,tl(340))}</div>`);
   await wait(1300,g);
-  q('[data-list]').insertAdjacentHTML('afterbegin',row('cart','#61758A','Market',T('Ayşe ekledi','Added by Ayşe'),tl(ADD),false).replace('class="row"','class="row new"'));
+  q('[data-list]').insertAdjacentHTML('afterbegin',row('cart','#61758A',T('Market','Supermarket','Supermarkt','Supermercado','Supermarché'),T('Ayşe ekledi','Added by Ayşe','Von Ayşe hinzugefügt','Añadido por Ayşe','Ajouté par Ayşe'),tl(ADD),false).replace('class="row"','class="row new"'));
   tween(800,p=>{q('[data-t]').textContent=tl(Math.round(tot+ADD*p));q('[data-v]').textContent=tl(Math.round(2210+ADD*p))});
   q('[data-b]').style.width=((2210+ADD)/3000*100)+'%';
   await wait(2600,g);
 }
 const PZ=[
-{t:['Sesle harcama','Voice expenses'],run:p1},
-{t:['Sesle kategori','Voice categories'],run:p2},
-{t:['Harcama limiti','Spending limits'],run:p3},
-{t:['Yatırım hedefi','Investment goals'],run:p4},
-{t:['Hane','Household'],run:p5}];
+{t:['Sesle harcama','Voice expenses','Ausgaben per Sprache','Gastos por voz','Dépenses à la voix'],run:p1},
+{t:['Sesle kategori','Voice categories','Kategorien per Sprache','Categorías por voz','Catégories à la voix'],run:p2},
+{t:['Harcama limiti','Spending limits','Ausgabenlimits','Límites de gasto','Plafonds de dépenses'],run:p3},
+{t:['Yatırım hedefi','Investment goals','Anlageziele','Objetivos de inversión',"Objectifs d'investissement"],run:p4},
+{t:['Hane','Household','Haushalt','Hogar','Foyer'],run:p5}];
 
 /* ================= NetPusula sahneleri (uygulama Türkçe) ================= */
 const opt=(k,txt,id)=>`<div class="opt"${id?` data-o="${id}"`:''}><span class="k">${k}</span>${txt}</div>`;
@@ -728,12 +1043,12 @@ async function n6(g){ /* paragraf */
   await wait(2000,g);
 }
 const NP=[
-{t:['Günün sorusu','Question of the day'],run:n1},
-{t:['Yanlışlar karta eklenir','Mistakes become flashcards'],run:n2},
-{t:['Sonra çalış','Review later'],run:n3},
-{t:['Grafikli sorular','Chart questions'],run:n4},
-{t:['Haritalı sorular','Map questions'],run:n5},
-{t:['Paragraf soruları','Reading passages'],run:n6}];
+{t:['Günün sorusu','Question of the day','Frage des Tages','Pregunta del día','Question du jour'],run:n1},
+{t:['Yanlışlar karta eklenir','Mistakes become flashcards','Fehler werden zu Lernkarten','Los errores se vuelven tarjetas','Les erreurs deviennent des fiches'],run:n2},
+{t:['Sonra çalış','Review later','Später wiederholen','Repasa más tarde','Réviser plus tard'],run:n3},
+{t:['Grafikli sorular','Chart questions','Fragen mit Diagrammen','Preguntas con gráficos','Questions avec graphiques'],run:n4},
+{t:['Haritalı sorular','Map questions','Fragen mit Karten','Preguntas con mapas','Questions avec cartes'],run:n5},
+{t:['Paragraf soruları','Reading passages','Lesetexte','Comprensión lectora','Compréhension de texte'],run:n6}];
 
 /* ================= Döngü ================= */
 async function play(list,capId,dotsId,g){
@@ -745,6 +1060,12 @@ async function play(list,capId,dotsId,g){
 function start(){gen++;play(PZ,'pzCap','pzDots',gen);play(NP,'npCap','npDots',gen)}
 restartDemos=start;
 start();
+
+/* ================= Başa dön düğmesi ================= */
+const tt=$('totop');
+const ttShow=()=>tt.classList.toggle('on',scrollY>600);
+addEventListener('scroll',ttShow,{passive:true});ttShow();
+tt.addEventListener('click',()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});tt.blur()});
 /* ================= Uygulama kartları (yelpaze) ================= */
 }
 </script>
