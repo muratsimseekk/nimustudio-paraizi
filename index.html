@@ -293,6 +293,73 @@ footer a:hover{color:var(--coral2)}
 .cap-t img{display:none}
 footer .lg{grid-template-columns:minmax(0,1fr)}
 }
+/* Hızlı Okuma sahneleri */
+.ho-chip{display:flex;align-items:center;gap:4px;background:#E6EEE7;color:#4F7357;border-radius:99px;padding:3px 10px 3px 8px;font-weight:700;font-size:12px}
+.ho-chip svg{width:13px;height:13px}
+.ho-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#5C5A54;font-weight:500;margin:0 2px 6px}
+.ho-rsvp{position:relative;height:118px;margin:10px 0 10px;display:flex;align-items:center}
+.ho-rsvp::before,.ho-rsvp::after{content:"";position:absolute;left:50%;width:2px;height:12px;margin-left:-1px;border-radius:2px;background:#D97757;opacity:.5}
+.ho-rsvp::before{top:16px}.ho-rsvp::after{bottom:16px}
+.ho-w{width:100%;display:grid;grid-template-columns:1fr auto 1fr;font:600 25px/1 Newsreader,Georgia,serif;letter-spacing:-.01em;white-space:nowrap}
+.ho-w span:first-child{text-align:right}
+.ho-w b{color:#D97757;font-weight:700}
+.ho-yol{position:relative;height:186px;margin:8px 0 10px;background:#fff;border:1px solid #EBE8DF;border-radius:16px}
+.ho-yol svg{position:absolute;inset:0;width:100%;height:100%}
+.ho-top{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#D97757;box-shadow:0 0 0 5px rgba(217,119,87,.18);offset-rotate:0deg;animation:ho-yol 2.6s linear infinite}
+@keyframes ho-yol{from{offset-distance:0%}to{offset-distance:100%}}
+.ho-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+.ho-grid span{aspect-ratio:1;display:grid;place-items:center;background:#fff;border:1px solid #EBE8DF;border-radius:11px;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;transition:transform .15s,background .25s,border-color .25s,color .25s}
+.ho-grid span.tap{transform:scale(.9);border-color:#D97757}
+.ho-grid span.ok{background:#E6EEE7;border-color:#7A9E7E;color:#4F7357}
+.ho-para{background:#fff;border:1px solid #EBE8DF;border-radius:14px;padding:12px 12px;font:15px/1.65 Newsreader,Georgia,serif;color:#2E2D2A;margin:8px 0 10px}
+.ho-para span{border-radius:4px;transition:background .12s,color .4s,box-shadow .12s}
+.ho-para span.on{background:#F3E4DB;box-shadow:0 0 0 2px #F3E4DB}
+.ho-para span.gec{color:#A8A398}
+.ho-ust{display:flex;justify-content:space-between;font-size:11px;color:#8F8B80;margin:0 4px 6px}
+.ho-kitap{position:relative;height:262px;perspective:900px}
+.ho-sayfa{position:absolute;inset:0;background:#FFFDF8;border:1px solid #EBE8DF;border-radius:4px 14px 14px 4px;padding:16px 14px;transform-origin:left center;transition:transform .8s cubic-bezier(.35,.6,.25,1),background .6s,border-color .6s;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 16px -10px rgba(58,42,32,.35)}
+.ho-sayfa.cev{transform:rotateY(-105deg)}
+.ho-sayfa h4{font:700 16px/1.2 Newsreader,Georgia,serif;margin:0 0 12px}
+.ho-sat{height:5px;border-radius:4px;background:#E2DDD2;margin:0 0 9px;transition:background .6s}
+.ho-bos{height:9px}
+.ho-sayfa{overflow:hidden}
+.ho-sec{display:flex;gap:5px;margin-top:10px}
+.ho-sec span{flex:1;text-align:center;border:1px solid #E5E2D9;background:#fff;border-radius:10px;padding:6px 0;font-size:11px;font-weight:600;color:#5C5A54}
+.ho-sec span.on{background:#141413;border-color:#141413;color:#fff}
+.ho-hiz{display:flex;align-items:center;justify-content:space-between;margin-top:12px;background:#fff;border:1px solid #EBE8DF;border-radius:14px;padding:7px 8px}
+.ho-hiz i{width:28px;height:28px;border-radius:50%;background:#F0EEE6;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
+.ho-hiz b{font-size:13px;font-variant-numeric:tabular-nums}
+.ho-ipucu{margin-top:10px;display:grid;gap:5px}
+.ho-ipucu div{display:flex;gap:8px;align-items:center;font-size:11px;color:#5C5A54;background:#fff;border:1px solid #EBE8DF;border-radius:11px;padding:7px 9px}
+.ho-ipucu b{width:20px;height:20px;flex:none;border-radius:6px;background:#F3E4DB;color:#C15F3C;display:grid;place-items:center;font-size:11px}
+.stage .cap-t{flex-wrap:wrap;justify-content:center;row-gap:1px;max-width:210px}
+.stage .cap-t span{flex-basis:100%}
+@media(max-width:640px){.stage .cap-t{max-width:none}.stage .cap-t span{flex-basis:auto}}
+.ho-kitap.sepya .ho-sayfa{background:#F4ECD8;border-color:#E3D6B8}
+.ho-kitap.sepya .ho-sat{background:#D9CBAA}
+.ho-graf{margin-top:8px}
+.ho-graf svg{display:block;width:100%;height:auto}
+.ho-graf text{font:600 9px Inter,sans-serif;fill:#8F8B80}
+.ho-cizgi{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.6s ease}
+.ho-graf.ciz .ho-cizgi{stroke-dashoffset:0}
+#hizli-okuma{--tint:color-mix(in srgb,#7A9E7E 15%,var(--bg))}
+.ho-img .np-in img{border-radius:22%}
+@media(prefers-reduced-motion:reduce){.ho-top{animation:none;offset-distance:12%}}
+/* Üç telefon: masaüstünde küçültülür; dar ekranlarda tek sütun, telefonda yana kaydırma */
+.hero-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.stage{gap:14px}
+.phone{zoom:.78}
+@media(max-width:1180px){.hero-in{grid-template-columns:minmax(0,1fr);gap:36px}.stage{gap:18px}.phone{zoom:.9}}
+@media(max-width:800px){
+.stage{justify-content:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding:6px calc(50% - 118px) 10px}
+.stage::-webkit-scrollbar{display:none}
+.stage svg.arcs{display:none}
+.dev{flex:none;scroll-snap-align:center}
+.dev:nth-child(3){margin-top:0}
+.phone{zoom:1}
+}
+footer .lg{display:flex;flex-wrap:wrap;gap:16px 44px}
+footer .lg>div{display:flex;flex-direction:column;gap:4px}
 </style>
 </head>
 <body>
@@ -367,6 +434,14 @@ footer .lg{grid-template-columns:minmax(0,1fr)}
         </div></div>
         <div class="cap"><div class="cap-t"><img src="assets/netpusula-icon.png" alt=""><b>NetPusula</b><span id="npCap"></span></div><div class="dots" id="npDots"></div></div>
       </div>
+      <div class="dev">
+        <div class="phone" dir="ltr" aria-hidden="true"><div class="scr">
+          <span class="notch"></span><div class="sb"><span>9:41</span><span>●●●</span></div>
+          <div class="np-top"><b>Hızlı Okuma</b><span class="ho-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg><span>Gün 4/20</span></span></div>
+          <div class="box np-box" id="hoBox"></div>
+        </div></div>
+        <div class="cap"><div class="cap-t"><img src="assets/hizli-okuma-icon.png" alt=""><b>Hızlı Okuma</b><span id="hoCap"></span></div><div class="dots" id="hoDots"></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -393,6 +468,16 @@ footer .lg{grid-template-columns:minmax(0,1fr)}
         <ul class="feats"><li data-i18n="nF1">Konu testleri ve her gün yeni bir günün sorusu.</li><li data-i18n="nF2">Yanlış yaptığın sorular otomatik karta dönüşür, aralıklı tekrarla sonra çalışırsın.</li><li data-i18n="nF3">Grafikli, haritalı ve paragraf soruları ile gerçek sınav formatı.</li><li data-i18n="nF4">Arkadaşlarınla yarış, ligde yüksel, serini koru.</li></ul>
         <div class="badges"><a class="badge" href="https://play.google.com/store/apps/details?id=com.nimustudio.kpss" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .5.5.8.9.6L20.3 12.9a.7.7 0 000-1.2L4.9 2a.6.6 0 00-.9.6z"/></svg><span><small data-i18n="getIt">Şimdi indir</small><b>Google Play</b></span></a><span class="badge off"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.2zM14 5.3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small data-i18n="soon">Çok yakında</small><b>App Store</b></span></span></div>
         <div class="flegal"><a href="https://nimustudio.com/netpusula/gizlilik/" data-i18n="lPriv">Gizlilik</a><a href="https://nimustudio.com/netpusula/kosullar/" data-i18n="lTerms">Koşullar</a><a href="https://nimustudio.com/netpusula/hesap-silme/" data-i18n="lDel">Hesap silme</a></div>
+      </div>
+    </article>
+    <article class="show" id="hizli-okuma">
+      <div class="show-img np-img ho-img" dir="ltr" lang="tr" role="img" aria-label="Hızlı Okuma: hızlı okuma eğitimi"><div class="np-in"><img src="assets/hizli-okuma-icon.png" alt=""><div><b>Hızlı Okuma</b><span>Daha hızlı oku,<br>daha iyi anla.</span></div></div></div>
+      <div class="show-txt">
+        <div class="show-hd"><img src="assets/hizli-okuma-icon.png" alt=""><div><h3>Hızlı Okuma</h3><p class="tg" data-i18n="hTag">Hızlı okuma eğitimi</p></div></div>
+        <p class="desc" data-i18n="hD">Daha hızlı ve anlayarak okumayı 20 günlük rehberli bir programla çalış. Kısa egzersizler, anlama sorulu metinler ve Türk edebiyatından klasiklerle her gün biraz ilerle; hız gelişimini grafikte izle.</p>
+        <ul class="feats"><li data-i18n="hF1">Her gün kısa bir oturum: göz takibiyle ısın, egzersizlerle algını aç, günün metnini oku.</li><li data-i18n="hF2">Hızlı okuyucu, kılavuzlu okuma, Schulte tablosu ve kelime flaşı gibi seviyene uyum sağlayan egzersizler.</li><li data-i18n="hF3">Sayfa çevirerek, akan kelimelerle ya da kılavuzla okunabilen klasik kitaplar; kendi EPUB kitabını da ekleyebilirsin.</li><li data-i18n="hF4">Ücretsiz, reklamsız ve hesapsız; ilerlemen yalnızca cihazında saklanır.</li></ul>
+        <div class="badges"><a class="badge" href="https://hizli-okuma.expo.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span><small data-i18n="tryIt">Hemen dene</small><b data-i18n="webVer">Web sürümü</b></span></a><span class="badge off"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .5.5.8.9.6L20.3 12.9a.7.7 0 000-1.2L4.9 2a.6.6 0 00-.9.6z"/></svg><span><small data-i18n="soon">Çok yakında</small><b>Google Play</b></span></span><span class="badge off"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.2zM14 5.3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small data-i18n="soon">Çok yakında</small><b>App Store</b></span></span></div>
+        <div class="flegal"><a href="https://nimustudio.com/hizli-okuma/gizlilik/" data-i18n="lPriv">Gizlilik</a><a href="https://nimustudio.com/hizli-okuma/kosullar/" data-i18n="lTerms">Koşullar</a></div>
       </div>
     </article>
   </div>
@@ -424,10 +509,9 @@ footer .lg{grid-template-columns:minmax(0,1fr)}
   <div class="wrap">
     <div>© 2026 nimustudio · Murat Şimşek</div>
     <div class="lg">
-      <b>Paraİzi</b><b>NetPusula</b>
-      <a href="https://nimustudio.com/paraizi/gizlilik/" data-i18n="fPriv">Gizlilik Politikası</a><a href="https://nimustudio.com/netpusula/gizlilik/" data-i18n="fPriv">Gizlilik Politikası</a>
-      <a href="https://nimustudio.com/paraizi/kosullar/" data-i18n="fTerms">Kullanım Koşulları</a><a href="https://nimustudio.com/netpusula/kosullar/" data-i18n="fTerms">Kullanım Koşulları</a>
-      <a href="https://nimustudio.com/paraizi/hesap-silme/" data-i18n="lDel">Hesap silme</a><a href="https://nimustudio.com/netpusula/hesap-silme/" data-i18n="lDel">Hesap silme</a>
+      <div><b>Paraİzi</b><a href="https://nimustudio.com/paraizi/gizlilik/" data-i18n="fPriv">Gizlilik Politikası</a><a href="https://nimustudio.com/paraizi/kosullar/" data-i18n="fTerms">Kullanım Koşulları</a><a href="https://nimustudio.com/paraizi/hesap-silme/" data-i18n="lDel">Hesap silme</a></div>
+      <div><b>NetPusula</b><a href="https://nimustudio.com/netpusula/gizlilik/" data-i18n="fPriv">Gizlilik Politikası</a><a href="https://nimustudio.com/netpusula/kosullar/" data-i18n="fTerms">Kullanım Koşulları</a><a href="https://nimustudio.com/netpusula/hesap-silme/" data-i18n="lDel">Hesap silme</a></div>
+      <div><b>Hızlı Okuma</b><a href="https://nimustudio.com/hizli-okuma/gizlilik/" data-i18n="fPriv">Gizlilik Politikası</a><a href="https://nimustudio.com/hizli-okuma/kosullar/" data-i18n="fTerms">Kullanım Koşulları</a><a href="https://hizli-okuma.expo.app" data-i18n="webVer">Web sürümü</a></div>
     </div>
   </div>
 </footer>
@@ -455,6 +539,7 @@ nF3:"Chart, map and reading-passage questions in the real exam format.",
 nF4:"Compete with friends, climb the league, keep your streak.",
 pD:"Say what you spent and let AI handle the rest. Paraİzi records the amount, category and date in seconds, and shows your budget, limits and goals on one screen.",
 nD:"Prepare for the KPSS and AGS (Turkish civil-service exams) a little every day. Close your gaps with the question of the day, topic quizzes and flashcards built from your mistakes, and stay motivated by competing with friends.",
+hTag:"Speed reading course (in Turkish)",hD:"Train yourself to read faster while still understanding, with a guided 20-day program. Short drills, texts with comprehension questions and Turkish literary classics help you improve a little every day, and a chart shows how your speed grows.",hF1:"A short session every day: warm up with eye tracking, sharpen your focus with drills, then read the day's text.",hF2:"Drills that adapt to your level, including a speed reader, guided reading, Schulte tables and word flashes.",hF3:"Classic books you can read page by page, as flowing words or with a guide, and you can add your own EPUB books.",hF4:"Free, ad-free and no account needed; your progress stays on your device.",tryIt:"Try it now",webVer:"Web version",
 getIt:"Get it on",soon:"Coming soon to",lPriv:"Privacy",lTerms:"Terms",lDel:"Account deletion",
 wayTitle:"What we care about",
 wayLead:"From learning to personal finance, from games to everyday tools: every app we build follows the same four principles.",
@@ -482,6 +567,7 @@ nF3:"Fragen mit Diagrammen, Karten und Lesetexten im echten Prüfungsformat.",
 nF4:"Tritt gegen Freunde an, steig in der Liga auf und halte deine Serie.",
 pD:"Sag einfach, was du ausgegeben hast, den Rest erledigt die KI. Paraİzi erfasst Betrag, Kategorie und Datum in Sekunden und zeigt Budget, Limits und Ziele auf einem Bildschirm.",
 nD:"Bereite dich jeden Tag ein bisschen auf KPSS und AGS vor, die türkischen Prüfungen für den öffentlichen Dienst. Schließe Lücken mit der Frage des Tages, Themenquizzen und Lernkarten aus deinen Fehlern, und bleib motiviert im Wettbewerb mit Freunden.",
+hTag:"Schnelllese-Training (auf Türkisch)",hD:"Lerne mit einem geführten 20-Tage-Programm, schneller zu lesen und trotzdem alles zu verstehen. Kurze Übungen, Texte mit Verständnisfragen und Klassiker der türkischen Literatur bringen dich jeden Tag ein Stück weiter; ein Diagramm zeigt, wie dein Tempo wächst.",hF1:"Jeden Tag eine kurze Einheit: mit Augentraining aufwärmen, mit Übungen die Wahrnehmung schärfen, dann den Text des Tages lesen.",hF2:"Übungen, die sich deinem Niveau anpassen: Schnellleser, geführtes Lesen, Schulte-Tabellen und Wortblitze.",hF3:"Klassiker, die du Seite für Seite, als fließende Wörter oder mit Leseführung lesen kannst; eigene EPUB-Bücher lassen sich hinzufügen.",hF4:"Kostenlos, werbefrei und ohne Konto; dein Fortschritt bleibt auf deinem Gerät.",tryIt:"Jetzt ausprobieren",webVer:"Web-Version",
 getIt:"Jetzt bei",soon:"Demnächst bei",lPriv:"Datenschutz",lTerms:"Nutzungsbedingungen",lDel:"Konto löschen",
 wayTitle:"Was uns wichtig ist",
 wayLead:"Vom Lernen über persönliche Finanzen bis zu Spielen und Alltagshelfern: Jede App, die wir entwickeln, folgt denselben vier Prinzipien.",
@@ -509,6 +595,7 @@ nF3:"Preguntas con gráficos, mapas y textos de comprensión en el formato real 
 nF4:"Compite con amigos, sube en la liga y mantén tu racha.",
 pD:"Di lo que has gastado y deja que la IA haga el resto. Paraİzi registra el importe, la categoría y la fecha en segundos, y te muestra tu presupuesto, tus límites y tus objetivos en una sola pantalla.",
 nD:"Prepárate un poco cada día para el KPSS y el AGS, los exámenes de acceso al empleo público en Turquía. Cubre tus lagunas con la pregunta del día, tests por temas y tarjetas creadas a partir de tus errores, y mantén la motivación compitiendo con amigos.",
+hTag:"Curso de lectura rápida (en turco)",hD:"Aprende a leer más rápido sin dejar de comprender con un programa guiado de 20 días. Ejercicios breves, textos con preguntas de comprensión y clásicos de la literatura turca te ayudan a mejorar un poco cada día, y un gráfico muestra cómo crece tu velocidad.",hF1:"Una sesión corta cada día: calienta con seguimiento ocular, afina tu percepción con ejercicios y lee el texto del día.",hF2:"Ejercicios que se adaptan a tu nivel: lector rápido, lectura guiada, tablas de Schulte y destellos de palabras.",hF3:"Libros clásicos para leer página a página, palabra a palabra o con guía; también puedes añadir tus propios EPUB.",hF4:"Gratis, sin anuncios y sin cuenta; tu progreso se queda en tu dispositivo.",tryIt:"Pruébala ahora",webVer:"Versión web",
 getIt:"Disponible en",soon:"Próximamente en",lPriv:"Privacidad",lTerms:"Términos",lDel:"Eliminar cuenta",
 wayTitle:"Lo que nos importa",
 wayLead:"Del aprendizaje a las finanzas personales, de los juegos a las herramientas del día a día: cada app que creamos sigue los mismos cuatro principios.",
@@ -536,6 +623,7 @@ nF3:"Questions avec graphiques, cartes et textes, au format réel de l'examen.",
 nF4:"Affronte tes amis, grimpe dans la ligue et garde ta série.",
 pD:"Dis ce que tu as dépensé, l'IA s'occupe du reste. Paraİzi enregistre le montant, la catégorie et la date en quelques secondes, et affiche ton budget, tes plafonds et tes objectifs sur un seul écran.",
 nD:"Prépare-toi un peu chaque jour au KPSS et à l'AGS, les concours de la fonction publique turque. Comble tes lacunes avec la question du jour, des quiz par thème et des fiches créées à partir de tes erreurs, et reste motivé en affrontant tes amis.",
+hTag:"Entraînement à la lecture rapide (en turc)",hD:"Apprends à lire plus vite tout en comprenant grâce à un programme guidé de 20 jours. Des exercices courts, des textes avec questions de compréhension et des classiques de la littérature turque te font progresser un peu chaque jour, et un graphique montre l'évolution de ta vitesse.",hF1:"Une courte séance chaque jour : échauffe-toi avec le suivi oculaire, aiguise ta perception avec des exercices, puis lis le texte du jour.",hF2:"Des exercices qui s'adaptent à ton niveau : lecteur rapide, lecture guidée, tables de Schulte et flashs de mots.",hF3:"Des classiques à lire page par page, mot par mot ou avec un guide ; tu peux aussi ajouter tes propres livres EPUB.",hF4:"Gratuit, sans publicité et sans compte ; ta progression reste sur ton appareil.",tryIt:"Essayer maintenant",webVer:"Version web",
 getIt:"Disponible sur",soon:"Bientôt sur",lPriv:"Confidentialité",lTerms:"Conditions",lDel:"Supprimer le compte",
 wayTitle:"Ce qui compte pour nous",
 wayLead:"De l'apprentissage aux finances personnelles, des jeux aux outils du quotidien : chaque appli que nous créons suit les mêmes quatre principes.",
@@ -563,6 +651,7 @@ nF3:"图表、地图和阅读理解题，还原真实考试形式。",
 nF4:"和朋友比拼，在联赛中晋级，保持连续打卡。",
 pD:"说出你花了多少钱，剩下的交给 AI。Paraİzi 几秒内记录金额、分类和日期，并在一个页面展示你的预算、上限和目标。",
 nD:"每天学一点，备考 KPSS 和 AGS（土耳其公务员考试）。通过每日一题、专题测验和由错题生成的卡片查漏补缺，与朋友比拼保持动力。",
+hTag:"快速阅读训练（土耳其语）",hD:"通过为期 20 天的引导式课程，学会在理解的同时读得更快。简短的练习、带理解题的文章和土耳其文学经典帮助你每天进步一点，图表展示你的阅读速度如何提升。",hF1:"每天一次简短训练：先用眼动练习热身，再通过练习提升感知，然后阅读当天的文章。",hF2:"根据你的水平自动调整的练习：快速阅读器、引导阅读、舒尔特方格和单词闪现。",hF3:"经典图书可逐页翻阅、逐词流动或跟随引导阅读；也可以添加你自己的 EPUB 图书。",hF4:"免费、无广告、无需账号；你的进度只保存在你的设备上。",tryIt:"立即试用",webVer:"网页版",
 getIt:"立即下载",soon:"即将上线",lPriv:"隐私",lTerms:"条款",lDel:"删除账户",
 wayTitle:"我们看重什么",
 wayLead:"从学习到个人理财，从游戏到日常工具：我们打造的每款应用都遵循同样的四条原则。",
@@ -590,6 +679,7 @@ nF3:"ग्राफ़, नक्शे और गद्यांश वाल�
 nF4:"दोस्तों से मुकाबला करें, लीग में ऊपर चढ़ें, अपनी स्ट्रीक बनाए रखें।",
 pD:"बस बताइए कि आपने कितना खर्च किया, बाकी AI संभाल लेगा। Paraİzi सेकंडों में रकम, कैटेगरी और तारीख दर्ज करता है और आपका बजट, सीमाएँ और लक्ष्य एक ही स्क्रीन पर दिखाता है।",
 nD:"KPSS और AGS (तुर्की की सरकारी नौकरी की परीक्षाएँ) की तैयारी रोज़ थोड़ा-थोड़ा करें। आज के सवाल, विषयवार क्विज़ और अपनी गलतियों से बने कार्ड्स से कमियाँ दूर करें, और दोस्तों से मुकाबला करके प्रेरित रहें।",
+hTag:"स्पीड रीडिंग प्रशिक्षण (तुर्की में)",hD:"20 दिनों के मार्गदर्शित कार्यक्रम से समझते हुए तेज़ पढ़ना सीखें। छोटे अभ्यास, समझ के प्रश्नों वाले पाठ और तुर्की साहित्य की क्लासिक किताबें आपको हर दिन थोड़ा आगे बढ़ाती हैं, और एक ग्राफ़ दिखाता है कि आपकी गति कैसे बढ़ रही है।",hF1:"हर दिन एक छोटा सत्र: आँखों के अभ्यास से शुरुआत करें, अभ्यासों से एकाग्रता बढ़ाएँ, फिर दिन का पाठ पढ़ें।",hF2:"आपके स्तर के अनुसार ढलने वाले अभ्यास: स्पीड रीडर, निर्देशित पठन, शुल्टे तालिका और शब्द फ़्लैश।",hF3:"क्लासिक किताबें पन्ना-दर-पन्ना, बहते शब्दों में या मार्गदर्शक के साथ पढ़ें; अपनी EPUB किताबें भी जोड़ सकते हैं।",hF4:"मुफ़्त, विज्ञापन-रहित और बिना खाते के; आपकी प्रगति केवल आपके डिवाइस पर रहती है।",tryIt:"अभी आज़माएँ",webVer:"वेब संस्करण",
 getIt:"अभी पाएँ",soon:"जल्द आ रहा है",lPriv:"गोपनीयता",lTerms:"शर्तें",lDel:"खाता हटाना",
 wayTitle:"हमारे लिए क्या मायने रखता है",
 wayLead:"पढ़ाई से निजी वित्त तक, गेम्स से रोज़मर्रा के टूल्स तक: हमारा हर ऐप इन्हीं चार सिद्धांतों पर चलता है।",
@@ -617,6 +707,7 @@ nF3:"أسئلة بالرسوم البيانية والخرائط والنصوص 
 nF4:"نافس أصدقاءك، واصعد في الدوري، وحافظ على سلسلتك.",
 pD:"قل كم أنفقت ودع الذكاء الاصطناعي يتولى الباقي. يسجّل Paraİzi المبلغ والفئة والتاريخ في ثوانٍ، ويعرض ميزانيتك وحدودك وأهدافك في شاشة واحدة.",
 nD:"استعد لاختباري KPSS وAGS (اختبارات التوظيف الحكومي في تركيا) قليلًا كل يوم. سُدّ ثغراتك بسؤال اليوم واختبارات المواضيع وبطاقات مصنوعة من أخطائك، وحافظ على حماسك بمنافسة أصدقائك.",
+hTag:"تدريب على القراءة السريعة (بالتركية)",hD:"تعلّم القراءة بسرعة أكبر مع الفهم من خلال برنامج موجّه مدته 20 يومًا. تمارين قصيرة ونصوص بأسئلة فهم وكلاسيكيات من الأدب التركي تساعدك على التقدّم قليلًا كل يوم، ورسم بياني يُظهر كيف تزداد سرعتك.",hF1:"جلسة قصيرة كل يوم: إحماء بتمرين تتبّع العين، ثم تمارين لشحذ الإدراك، ثم قراءة نص اليوم.",hF2:"تمارين تتكيّف مع مستواك: القارئ السريع، والقراءة الموجّهة، وجداول شولته، وومضات الكلمات.",hF3:"كتب كلاسيكية تُقرأ صفحةً صفحة أو كلماتٍ متتابعة أو بمؤشّر توجيه، ويمكنك إضافة كتبك بصيغة EPUB.",hF4:"مجاني وبلا إعلانات ولا يحتاج إلى حساب؛ يبقى تقدّمك على جهازك فقط.",tryIt:"جرّبه الآن",webVer:"نسخة الويب",
 getIt:"حمّله من",soon:"قريبًا على",lPriv:"الخصوصية",lTerms:"الشروط",lDel:"حذف الحساب",
 wayTitle:"ما الذي يهمّنا",
 wayLead:"من التعليم إلى التمويل الشخصي، ومن الألعاب إلى أدوات الحياة اليومية: كل تطبيق نطوّره يلتزم بالمبادئ الأربعة نفسها.",
@@ -644,6 +735,7 @@ nF3:"গ্রাফ, মানচিত্র আর অনুচ্ছেদ�
 nF4:"বন্ধুদের সাথে প্রতিযোগিতা করুন, লিগে উঠুন, স্ট্রিক ধরে রাখুন।",
 pD:"কত খরচ করলেন শুধু বলুন, বাকিটা AI সামলাবে। Paraİzi কয়েক সেকেন্ডে পরিমাণ, ক্যাটাগরি আর তারিখ লিখে রাখে, আর আপনার বাজেট, সীমা ও লক্ষ্য এক স্ক্রিনে দেখায়।",
 nD:"KPSS ও AGS (তুরস্কের সরকারি চাকরির পরীক্ষা)-এর জন্য প্রতিদিন একটু করে প্রস্তুতি নিন। আজকের প্রশ্ন, বিষয়ভিত্তিক কুইজ আর আপনার ভুল থেকে তৈরি কার্ড দিয়ে ঘাটতি পূরণ করুন, বন্ধুদের সাথে প্রতিযোগিতা করে অনুপ্রাণিত থাকুন।",
+hTag:"দ্রুত পড়ার প্রশিক্ষণ (তুর্কি ভাষায়)",hD:"২০ দিনের নির্দেশিত প্রোগ্রামে বুঝে বুঝে আরও দ্রুত পড়তে শিখুন। ছোট অনুশীলন, বোঝার প্রশ্নসহ লেখা আর তুর্কি সাহিত্যের ক্লাসিক বই আপনাকে প্রতিদিন একটু করে এগিয়ে নেয়, আর একটি গ্রাফ দেখায় আপনার গতি কীভাবে বাড়ছে।",hF1:"প্রতিদিন একটি ছোট সেশন: চোখের অনুশীলনে শুরু, অনুশীলনে মনোযোগ বাড়ানো, তারপর দিনের লেখাটি পড়া।",hF2:"আপনার স্তর অনুযায়ী বদলানো অনুশীলন: দ্রুত পাঠক, নির্দেশিত পাঠ, শুল্টে টেবিল আর শব্দ ফ্ল্যাশ।",hF3:"ক্লাসিক বই পাতা উল্টে, প্রবাহিত শব্দে বা নির্দেশক দিয়ে পড়ুন; নিজের EPUB বইও যোগ করতে পারেন।",hF4:"বিনামূল্যে, বিজ্ঞাপনহীন ও অ্যাকাউন্ট ছাড়াই; আপনার অগ্রগতি শুধু আপনার ডিভাইসেই থাকে।",tryIt:"এখনই চেষ্টা করুন",webVer:"ওয়েব সংস্করণ",
 getIt:"এখনই নিন",soon:"শীঘ্রই আসছে",lPriv:"গোপনীয়তা",lTerms:"শর্তাবলি",lDel:"অ্যাকাউন্ট মুছুন",
 wayTitle:"আমরা যা গুরুত্ব দিই",
 wayLead:"শিক্ষা থেকে ব্যক্তিগত অর্থ, গেম থেকে দৈনন্দিন টুল: আমাদের প্রতিটি অ্যাপ একই চারটি নীতি মেনে চলে।",
@@ -671,6 +763,7 @@ nF3:"Questões com gráficos, mapas e interpretação de texto no formato real d
 nF4:"Desafie amigos, suba na liga e mantenha sua sequência.",
 pD:"Diga quanto gastou e deixe o resto com a IA. O Paraİzi registra o valor, a categoria e a data em segundos, e mostra seu orçamento, limites e metas em uma só tela.",
 nD:"Prepare-se um pouco todo dia para o KPSS e o AGS, os concursos públicos da Turquia. Feche suas lacunas com a pergunta do dia, simulados por tema e cartões criados a partir dos seus erros, e mantenha a motivação desafiando amigos.",
+hTag:"Treino de leitura dinâmica (em turco)",hD:"Aprenda a ler mais rápido sem perder a compreensão com um programa guiado de 20 dias. Exercícios curtos, textos com perguntas de compreensão e clássicos da literatura turca ajudam você a evoluir um pouco a cada dia, e um gráfico mostra como sua velocidade cresce.",hF1:"Uma sessão curta por dia: aqueça com rastreamento ocular, afine a percepção com exercícios e leia o texto do dia.",hF2:"Exercícios que se adaptam ao seu nível: leitor rápido, leitura guiada, tabelas de Schulte e flashes de palavras.",hF3:"Clássicos para ler página por página, palavra por palavra ou com guia; você também pode adicionar seus próprios EPUBs.",hF4:"Grátis, sem anúncios e sem conta; seu progresso fica só no seu aparelho.",tryIt:"Experimente agora",webVer:"Versão web",
 getIt:"Disponível no",soon:"Em breve na",lPriv:"Privacidade",lTerms:"Termos",lDel:"Excluir conta",
 wayTitle:"O que valorizamos",
 wayLead:"Do aprendizado às finanças pessoais, dos jogos às ferramentas do dia a dia: todo app que criamos segue os mesmos quatro princípios.",
@@ -698,6 +791,7 @@ nF3:"Вопросы с графиками, картами и текстами в
 nF4:"Соревнуйтесь с друзьями, поднимайтесь в лиге и не прерывайте серию.",
 pD:"Просто скажите, сколько потратили, а остальное сделает ИИ. Paraİzi за секунды записывает сумму, категорию и дату и показывает бюджет, лимиты и цели на одном экране.",
 nD:"Готовьтесь к KPSS и AGS (экзаменам на госслужбу в Турции) понемногу каждый день. Закрывайте пробелы с вопросом дня, тестами по темам и карточками из ваших ошибок, а соревнование с друзьями поможет не терять мотивацию.",
+hTag:"Тренировка скорочтения (на турецком)",hD:"Научитесь читать быстрее, не теряя понимания, с 20-дневной программой. Короткие упражнения, тексты с вопросами на понимание и классика турецкой литературы помогают понемногу продвигаться каждый день, а график показывает, как растёт ваша скорость.",hF1:"Каждый день короткое занятие: разминка для глаз, упражнения на восприятие, затем текст дня.",hF2:"Упражнения, которые подстраиваются под ваш уровень: быстрое чтение, чтение с подсветкой, таблицы Шульте и вспышки слов.",hF3:"Классические книги можно читать постранично, потоком слов или с подсветкой; можно добавить и свои книги EPUB.",hF4:"Бесплатно, без рекламы и без аккаунта; прогресс хранится только на вашем устройстве.",tryIt:"Попробовать сейчас",webVer:"Веб-версия",
 getIt:"Доступно в",soon:"Скоро в",lPriv:"Конфиденциальность",lTerms:"Условия",lDel:"Удаление аккаунта",
 wayTitle:"Что для нас важно",
 wayLead:"От учёбы до личных финансов, от игр до повседневных инструментов: каждое наше приложение следует одним и тем же четырём принципам.",
@@ -725,6 +819,7 @@ nF3:"Soal grafik, peta, dan bacaan dengan format ujian sebenarnya.",
 nF4:"Bersaing dengan teman, naik liga, dan jaga runtutanmu.",
 pD:"Sebutkan pengeluaranmu, biar AI yang mengurus sisanya. Paraİzi mencatat jumlah, kategori, dan tanggal dalam hitungan detik, serta menampilkan anggaran, batas, dan targetmu dalam satu layar.",
 nD:"Persiapkan diri untuk KPSS dan AGS (ujian pegawai negeri di Turki) sedikit demi sedikit setiap hari. Tutup kekuranganmu dengan soal hari ini, kuis per topik, dan kartu dari kesalahanmu, dan tetap semangat dengan bersaing bersama teman.",
+hTag:"Latihan membaca cepat (berbahasa Turki)",hD:"Belajar membaca lebih cepat tanpa kehilangan pemahaman lewat program terpandu 20 hari. Latihan singkat, teks dengan soal pemahaman, dan karya klasik sastra Turki membantumu maju sedikit demi sedikit setiap hari, dan grafik menunjukkan peningkatan kecepatanmu.",hF1:"Sesi singkat setiap hari: pemanasan dengan latihan gerak mata, asah persepsi dengan latihan, lalu baca teks hari itu.",hF2:"Latihan yang menyesuaikan dengan levelmu: pembaca cepat, membaca terpandu, tabel Schulte, dan kilasan kata.",hF3:"Buku klasik yang bisa dibaca per halaman, sebagai aliran kata, atau dengan pemandu; kamu juga bisa menambahkan buku EPUB sendiri.",hF4:"Gratis, tanpa iklan, dan tanpa akun; kemajuanmu hanya tersimpan di perangkatmu.",tryIt:"Coba sekarang",webVer:"Versi web",
 getIt:"Dapatkan di",soon:"Segera hadir di",lPriv:"Privasi",lTerms:"Ketentuan",lDel:"Hapus akun",
 wayTitle:"Yang kami pedulikan",
 wayLead:"Dari belajar hingga keuangan pribadi, dari game hingga alat sehari-hari: setiap aplikasi yang kami buat mengikuti empat prinsip yang sama.",
@@ -735,15 +830,15 @@ w4t:"Datamu tetap milikmu",w4p:"Kami tidak pernah meminta data kartu atau bank. 
 cTitle:"Punya ide atau pertanyaan?",cSub:"Tulis kepada kami untuk masukan, kerja sama, atau bantuan.",
 fPriv:"Kebijakan Privasi",fTerms:"Ketentuan Penggunaan"};
 /* Demo metinleri: anahtar İngilizce metindir; T() ilk beş dilde argümanları, diğerlerinde bu tabloyu kullanır. */
-const EXK=["{v} left","November spending","Budget","Recent","Supermarket","Groceries","Fuel","Transport","Electricity","Bills","Coffee, eight fifty","Coffee","Food & drink","Categories","Fun","Personal","New","Add a category called Pets","Pets","Almost at your limit","{f}{p}","Monthly limits","Goals","done","House down payment","Gold purchase","Investment","You","Household · Home","Shared this month","Latest in household","Gas bill","Farmers market","Added by Ayşe","Voice expenses","Voice categories","Spending limits","Investment goals","Household","Question of the day","Mistakes become flashcards","Review later","Chart questions","Map questions","Reading passages","Just say it, AI logs it. Voice expense tracking & budget."];
+const EXK=["{v} left","November spending","Budget","Recent","Supermarket","Groceries","Fuel","Transport","Electricity","Bills","Coffee, eight fifty","Coffee","Food & drink","Categories","Fun","Personal","New","Add a category called Pets","Pets","Almost at your limit","{f}{p}","Monthly limits","Goals","done","House down payment","Gold purchase","Investment","You","Household · Home","Shared this month","Latest in household","Gas bill","Farmers market","Added by Ayşe","Voice expenses","Voice categories","Spending limits","Investment goals","Household","Question of the day","Mistakes become flashcards","Review later","Chart questions","Map questions","Reading passages","Just say it, AI logs it. Voice expense tracking & budget.","Speed reader","Eye tracking","Schulte table","Guided reading","Book reader","Speed progress"];
 const EXV={
-zh:["剩余 {v}","11月支出","预算","最近支出","超市","食品杂货","加油","交通","电费","账单","咖啡四十二块五","咖啡","餐饮","分类","娱乐","个人","新建","添加一个宠物分类","宠物","快到上限了","你已用掉{f}上限的 {p}。","每月上限","目标","已完成","买房首付","购买黄金","投资","你","家庭 · 我家","本月共同支出","家庭最新记录","燃气费","菜市场","由 Ayşe 添加","语音记账","语音添加分类","支出上限","投资目标","家庭账本","每日一题","错题变卡片","稍后复习","图表题","地图题","阅读理解","说一声，AI 帮你记账。语音记账与预算管理。"],
-hi:["{v} बाकी","नवंबर का खर्च","बजट","हाल के खर्च","सुपरमार्केट","किराना","पेट्रोल","यातायात","बिजली","बिल","कॉफ़ी, एक सौ सत्तर रुपये","कॉफ़ी","खान-पान","कैटेगरी","मनोरंजन","निजी","नई","पालतू जानवर नाम की कैटेगरी जोड़ो","पालतू जानवर","सीमा के करीब","आपने {f} सीमा का {p} इस्तेमाल कर लिया है।","मासिक सीमाएँ","लक्ष्य","पूरा","घर का डाउन पेमेंट","सोने की खरीद","निवेश","आप","घर · परिवार","इस महीने साझा खर्च","घर में हाल ही में जोड़े गए","गैस बिल","सब्ज़ी मंडी","Ayşe ने जोड़ा","आवाज़ से खर्च","आवाज़ से कैटेगरी","खर्च की सीमा","निवेश लक्ष्य","घर-परिवार","आज का सवाल","गलतियाँ बनें फ़्लैशकार्ड","बाद में दोहराएँ","ग्राफ़ वाले सवाल","नक्शे वाले सवाल","गद्यांश वाले सवाल","बस बोलिए, AI दर्ज कर लेगा। आवाज़ से खर्च और बजट।"],
-ar:["متبقٍّ {v}","مصاريف نوفمبر","الميزانية","أحدث المصاريف","السوبرماركت","البقالة","الوقود","المواصلات","الكهرباء","الفواتير","قهوة بسبعة عشر ريالًا","قهوة","الطعام والشراب","الفئات","الترفيه","شخصي","جديدة","أضف فئة باسم الحيوانات الأليفة","الحيوانات الأليفة","اقتربت من الحد","استخدمت {p} من حد {f}.","الحدود الشهرية","الأهداف","مكتمل","دفعة أولى للمنزل","شراء ذهب","استثمار","أنت","الأسرة · المنزل","المشترك هذا الشهر","أحدث ما أُضيف للأسرة","فاتورة الغاز","سوق الخضار","أضافته Ayşe","المصاريف بالصوت","الفئات بالصوت","حدود الإنفاق","أهداف الاستثمار","الأسرة","سؤال اليوم","الأخطاء تصبح بطاقات","راجع لاحقًا","أسئلة الرسوم البيانية","أسئلة الخرائط","فهم المقروء","قلها، والذكاء الاصطناعي يسجّلها. تتبّع المصاريف بالصوت والميزانية."],
-bn:["{v} বাকি","নভেম্বরের খরচ","বাজেট","সাম্প্রতিক খরচ","সুপারমার্কেট","মুদি","জ্বালানি","যাতায়াত","বিদ্যুৎ","বিল","কফি, একশো সত্তর টাকা","কফি","খাবার-দাবার","ক্যাটাগরি","বিনোদন","ব্যক্তিগত","নতুন","পোষা প্রাণী নামে ক্যাটাগরি যোগ করো","পোষা প্রাণী","সীমার কাছাকাছি","আপনি {f} সীমার {p} ব্যবহার করেছেন।","মাসিক সীমা","লক্ষ্য","সম্পন্ন","বাড়ির ডাউন পেমেন্ট","সোনা কেনা","বিনিয়োগ","আপনি","পরিবার · বাড়ি","এই মাসের যৌথ খরচ","পরিবারে সর্বশেষ যোগ","গ্যাস বিল","কাঁচাবাজার","Ayşe যোগ করেছেন","ভয়েসে খরচ","ভয়েসে ক্যাটাগরি","খরচের সীমা","বিনিয়োগ লক্ষ্য","পরিবার","আজকের প্রশ্ন","ভুল হয় ফ্ল্যাশকার্ড","পরে আবার পড়ুন","গ্রাফের প্রশ্ন","মানচিত্রের প্রশ্ন","অনুচ্ছেদের প্রশ্ন","শুধু বলুন, AI লিখে রাখবে। ভয়েসে খরচ আর বাজেট।"],
-pt:["{v} restantes","Gastos de novembro","Orçamento","Recentes","Supermercado","Mercado","Combustível","Transporte","Luz","Contas","Café, dezessete reais","Café","Alimentação","Categorias","Lazer","Pessoal","Nova","Adicione uma categoria chamada Pets","Pets","Quase no limite","Você já usou {p} do limite de {f}.","Limites mensais","Metas","concluído","Entrada da casa","Compra de ouro","Investimento","Você","Casa · Família","Compartilhado no mês","Últimos da casa","Conta de gás","Feira","Adicionado por Ayşe","Gastos por voz","Categorias por voz","Limites de gasto","Metas de investimento","Casa","Pergunta do dia","Erros viram flashcards","Revise depois","Questões com gráficos","Questões com mapas","Interpretação de texto","É só falar, a IA registra. Gastos por voz e orçamento."],
-ru:["осталось {v}","Расходы за ноябрь","Бюджет","Последние","Супермаркет","Продукты","Топливо","Транспорт","Электричество","Счета","Кофе, сто семьдесят рублей","Кофе","Еда и напитки","Категории","Досуг","Личное","Новая","Добавь категорию Питомцы","Питомцы","Лимит почти исчерпан","Вы израсходовали {p} лимита «{f}».","Лимиты на месяц","Цели","выполнено","Первый взнос за квартиру","Покупка золота","Инвестиции","Вы","Семья · Дом","Общие за месяц","Недавно в семье","Газ","Рынок","Добавила Ayşe","Расходы голосом","Категории голосом","Лимиты расходов","Инвестиционные цели","Семья","Вопрос дня","Ошибки становятся карточками","Повторить позже","Вопросы с графиками","Вопросы с картами","Работа с текстом","Скажите, и ИИ всё запишет. Расходы голосом и бюджет."],
-id:["sisa {v}","Pengeluaran November","Anggaran","Terbaru","Supermarket","Belanja dapur","Bensin","Transportasi","Listrik","Tagihan","Kopi, tiga puluh empat ribu","Kopi","Makan & minum","Kategori","Hiburan","Pribadi","Baru","Tambah kategori Hewan peliharaan","Hewan peliharaan","Hampir mencapai batas","Kamu sudah memakai {p} dari batas {f}.","Batas bulanan","Target","tercapai","Uang muka rumah","Beli emas","Investasi","Kamu","Rumah tangga · Rumah","Bersama bulan ini","Terbaru di rumah tangga","Tagihan gas","Pasar","Ditambahkan oleh Ayşe","Catat dengan suara","Kategori dengan suara","Batas pengeluaran","Target investasi","Rumah tangga","Soal hari ini","Kesalahan jadi kartu","Ulangi nanti","Soal grafik","Soal peta","Soal bacaan","Cukup ucapkan, AI mencatatnya. Catat pengeluaran & anggaran."]};
+zh:["剩余 {v}","11月支出","预算","最近支出","超市","食品杂货","加油","交通","电费","账单","咖啡四十二块五","咖啡","餐饮","分类","娱乐","个人","新建","添加一个宠物分类","宠物","快到上限了","你已用掉{f}上限的 {p}。","每月上限","目标","已完成","买房首付","购买黄金","投资","你","家庭 · 我家","本月共同支出","家庭最新记录","燃气费","菜市场","由 Ayşe 添加","语音记账","语音添加分类","支出上限","投资目标","家庭账本","每日一题","错题变卡片","稍后复习","图表题","地图题","阅读理解","说一声，AI 帮你记账。语音记账与预算管理。","快速阅读器","眼动训练","舒尔特方格","引导阅读","图书阅读","速度进步"],
+hi:["{v} बाकी","नवंबर का खर्च","बजट","हाल के खर्च","सुपरमार्केट","किराना","पेट्रोल","यातायात","बिजली","बिल","कॉफ़ी, एक सौ सत्तर रुपये","कॉफ़ी","खान-पान","कैटेगरी","मनोरंजन","निजी","नई","पालतू जानवर नाम की कैटेगरी जोड़ो","पालतू जानवर","सीमा के करीब","आपने {f} सीमा का {p} इस्तेमाल कर लिया है।","मासिक सीमाएँ","लक्ष्य","पूरा","घर का डाउन पेमेंट","सोने की खरीद","निवेश","आप","घर · परिवार","इस महीने साझा खर्च","घर में हाल ही में जोड़े गए","गैस बिल","सब्ज़ी मंडी","Ayşe ने जोड़ा","आवाज़ से खर्च","आवाज़ से कैटेगरी","खर्च की सीमा","निवेश लक्ष्य","घर-परिवार","आज का सवाल","गलतियाँ बनें फ़्लैशकार्ड","बाद में दोहराएँ","ग्राफ़ वाले सवाल","नक्शे वाले सवाल","गद्यांश वाले सवाल","बस बोलिए, AI दर्ज कर लेगा। आवाज़ से खर्च और बजट।","स्पीड रीडर","आँखों का अभ्यास","शुल्टे तालिका","निर्देशित पठन","किताब पढ़ना","गति में प्रगति"],
+ar:["متبقٍّ {v}","مصاريف نوفمبر","الميزانية","أحدث المصاريف","السوبرماركت","البقالة","الوقود","المواصلات","الكهرباء","الفواتير","قهوة بسبعة عشر ريالًا","قهوة","الطعام والشراب","الفئات","الترفيه","شخصي","جديدة","أضف فئة باسم الحيوانات الأليفة","الحيوانات الأليفة","اقتربت من الحد","استخدمت {p} من حد {f}.","الحدود الشهرية","الأهداف","مكتمل","دفعة أولى للمنزل","شراء ذهب","استثمار","أنت","الأسرة · المنزل","المشترك هذا الشهر","أحدث ما أُضيف للأسرة","فاتورة الغاز","سوق الخضار","أضافته Ayşe","المصاريف بالصوت","الفئات بالصوت","حدود الإنفاق","أهداف الاستثمار","الأسرة","سؤال اليوم","الأخطاء تصبح بطاقات","راجع لاحقًا","أسئلة الرسوم البيانية","أسئلة الخرائط","فهم المقروء","قلها، والذكاء الاصطناعي يسجّلها. تتبّع المصاريف بالصوت والميزانية.","القارئ السريع","تتبّع العين","جدول شولته","القراءة الموجّهة","قارئ الكتب","تقدّم السرعة"],
+bn:["{v} বাকি","নভেম্বরের খরচ","বাজেট","সাম্প্রতিক খরচ","সুপারমার্কেট","মুদি","জ্বালানি","যাতায়াত","বিদ্যুৎ","বিল","কফি, একশো সত্তর টাকা","কফি","খাবার-দাবার","ক্যাটাগরি","বিনোদন","ব্যক্তিগত","নতুন","পোষা প্রাণী নামে ক্যাটাগরি যোগ করো","পোষা প্রাণী","সীমার কাছাকাছি","আপনি {f} সীমার {p} ব্যবহার করেছেন।","মাসিক সীমা","লক্ষ্য","সম্পন্ন","বাড়ির ডাউন পেমেন্ট","সোনা কেনা","বিনিয়োগ","আপনি","পরিবার · বাড়ি","এই মাসের যৌথ খরচ","পরিবারে সর্বশেষ যোগ","গ্যাস বিল","কাঁচাবাজার","Ayşe যোগ করেছেন","ভয়েসে খরচ","ভয়েসে ক্যাটাগরি","খরচের সীমা","বিনিয়োগ লক্ষ্য","পরিবার","আজকের প্রশ্ন","ভুল হয় ফ্ল্যাশকার্ড","পরে আবার পড়ুন","গ্রাফের প্রশ্ন","মানচিত্রের প্রশ্ন","অনুচ্ছেদের প্রশ্ন","শুধু বলুন, AI লিখে রাখবে। ভয়েসে খরচ আর বাজেট।","দ্রুত পাঠক","চোখের অনুশীলন","শুল্টে টেবিল","নির্দেশিত পাঠ","বই পড়া","গতির অগ্রগতি"],
+pt:["{v} restantes","Gastos de novembro","Orçamento","Recentes","Supermercado","Mercado","Combustível","Transporte","Luz","Contas","Café, dezessete reais","Café","Alimentação","Categorias","Lazer","Pessoal","Nova","Adicione uma categoria chamada Pets","Pets","Quase no limite","Você já usou {p} do limite de {f}.","Limites mensais","Metas","concluído","Entrada da casa","Compra de ouro","Investimento","Você","Casa · Família","Compartilhado no mês","Últimos da casa","Conta de gás","Feira","Adicionado por Ayşe","Gastos por voz","Categorias por voz","Limites de gasto","Metas de investimento","Casa","Pergunta do dia","Erros viram flashcards","Revise depois","Questões com gráficos","Questões com mapas","Interpretação de texto","É só falar, a IA registra. Gastos por voz e orçamento.","Leitor rápido","Rastreamento ocular","Tabela de Schulte","Leitura guiada","Leitor de livros","Evolução da velocidade"],
+ru:["осталось {v}","Расходы за ноябрь","Бюджет","Последние","Супермаркет","Продукты","Топливо","Транспорт","Электричество","Счета","Кофе, сто семьдесят рублей","Кофе","Еда и напитки","Категории","Досуг","Личное","Новая","Добавь категорию Питомцы","Питомцы","Лимит почти исчерпан","Вы израсходовали {p} лимита «{f}».","Лимиты на месяц","Цели","выполнено","Первый взнос за квартиру","Покупка золота","Инвестиции","Вы","Семья · Дом","Общие за месяц","Недавно в семье","Газ","Рынок","Добавила Ayşe","Расходы голосом","Категории голосом","Лимиты расходов","Инвестиционные цели","Семья","Вопрос дня","Ошибки становятся карточками","Повторить позже","Вопросы с графиками","Вопросы с картами","Работа с текстом","Скажите, и ИИ всё запишет. Расходы голосом и бюджет.","Быстрое чтение","Тренировка глаз","Таблица Шульте","Чтение с подсветкой","Чтение книг","Рост скорости"],
+id:["sisa {v}","Pengeluaran November","Anggaran","Terbaru","Supermarket","Belanja dapur","Bensin","Transportasi","Listrik","Tagihan","Kopi, tiga puluh empat ribu","Kopi","Makan & minum","Kategori","Hiburan","Pribadi","Baru","Tambah kategori Hewan peliharaan","Hewan peliharaan","Hampir mencapai batas","Kamu sudah memakai {p} dari batas {f}.","Batas bulanan","Target","tercapai","Uang muka rumah","Beli emas","Investasi","Kamu","Rumah tangga · Rumah","Bersama bulan ini","Terbaru di rumah tangga","Tagihan gas","Pasar","Ditambahkan oleh Ayşe","Catat dengan suara","Kategori dengan suara","Batas pengeluaran","Target investasi","Rumah tangga","Soal hari ini","Kesalahan jadi kartu","Ulangi nanti","Soal grafik","Soal peta","Soal bacaan","Cukup ucapkan, AI mencatatnya. Catat pengeluaran & anggaran.","Pembaca cepat","Latihan gerak mata","Tabel Schulte","Membaca terpandu","Pembaca buku","Kemajuan kecepatan"]};
 const TRD={};
 document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(!(k in TRD))TRD[k]=el.textContent});
 const DICT={tr:TRD,en:EN,de:DE,es:ES,fr:FR,zh:ZH,hi:HI,ar:AR,bn:BN,pt:PT,ru:RU,id:ID};
@@ -1050,6 +1145,116 @@ const NP=[
 {t:['Haritalı sorular','Map questions','Fragen mit Karten','Preguntas con mapas','Questions avec cartes'],run:n5},
 {t:['Paragraf soruları','Reading passages','Lesetexte','Comprensión lectora','Compréhension de texte'],run:n6}];
 
+/* ================= Hızlı Okuma sahneleri (uygulama Türkçe) ================= */
+/* Metinler uygulamanın kendi özgün okuma metni "Arıların dili"nden. */
+const HO_CUMLE='Bal arıları yiyecek bulduklarında bunu kovandaki diğer arılara dans ederek anlatır.'.split(' ');
+const odak=w=>{const i=Math.min(w.length-1,Math.round((w.length-1)*.35));return [w.slice(0,i),w[i],w.slice(i+1)]};
+async function h1(g){ /* hızlı okuyucu */
+  const n=HO_CUMLE.length;
+  const q=mount($('hoBox'),`
+    <div class="lbl">Hızlı okuyucu · Arıların dili</div>
+    <div class="card ho-rsvp"><div class="ho-w" data-w><span></span><b></b><span></span></div></div>
+    <div class="ho-meta"><span>300 kelime/dk</span><span class="num" data-n>0 / ${n}</span></div>
+    <div class="bar"><i data-b style="width:0%;transition:width .2s"></i></div>
+    <div class="ho-hiz"><i>−</i><b>300 kelime/dk</b><i>+</i></div>
+    <div class="ho-sec"><span class="on">1 kelime</span><span>2 kelime</span><span>3 kelime</span></div>
+    <div class="toast" data-x>${svg(IC.check,2.6)}Bitti · sırada anlama soruları</div>`);
+  await wait(900,g);
+  const w=q('[data-w]').children;
+  for(let i=0;i<n;i++){
+    const [a,o,b]=odak(HO_CUMLE[i]);w[0].textContent=a;w[1].textContent=o;w[2].textContent=b;
+    q('[data-n]').textContent=`${i+1} / ${n}`;q('[data-b]').style.width=((i+1)/n*100)+'%';
+    await wait(/[.,]$/.test(HO_CUMLE[i])?420:230,g);
+  }
+  q('[data-x]').classList.add('on');
+  await wait(2000,g);
+}
+const HO_SEKIZ='M97 93C124 50 184 22 184 93C184 164 124 136 97 93C70 50 10 22 10 93C10 164 70 136 97 93Z';
+async function h2(g){ /* göz takibi */
+  const q=mount($('hoBox'),`
+    <div class="lbl">Göz takibi · Isınma</div>
+    <div class="mut" style="margin-top:3px">Başını oynatmadan topu gözünle izle.</div>
+    <div class="ho-yol"><svg viewBox="0 0 194 186"><path d="${HO_SEKIZ}" fill="none" stroke="#E2DDD2" stroke-width="1.6" stroke-dasharray="3 5"/></svg><span class="ho-top" style="offset-path:path('${HO_SEKIZ}')"></span></div>
+    <div class="ho-meta"><span>Seviye 6 · 240</span><span class="num" data-s>0:00</span></div>
+    <div class="ho-sec"><span>Zikzak</span><span>Daire</span><span class="on">Sekiz</span></div>`);
+  for(let k=1;k<=5;k++){await wait(1000,g);q('[data-s]').textContent='0:0'+k}
+}
+const HO_SAYI=[7,12,3,15,1,9,14,5,11,4,16,8,2,13,6,10];
+async function h3(g){ /* Schulte tablosu */
+  const q=mount($('hoBox'),`
+    <div class="lbl">Schulte tablosu · 4×4</div>
+    <div class="ho-meta" style="margin-top:6px"><span>Sıradaki: <b data-n style="color:#C15F3C">1</b></span><span class="num" data-s>0:00</span></div>
+    <div class="ho-grid">${HO_SAYI.map(k=>`<span data-k="${k}">${k}</span>`).join('')}</div>
+    <div class="toast" data-x>${svg(IC.check,2.6)}16 sayı · 0:11</div>`);
+  await wait(1000,g);
+  for(let k=1;k<=16;k++){
+    const c=q(`[data-k="${k}"]`);c.classList.add('tap');await wait(150,g);c.classList.remove('tap');c.classList.add('ok');
+    q('[data-n]').textContent=k<16?k+1:'✓';q('[data-s]').textContent='0:'+String(Math.round(k*.7)).padStart(2,'0');
+    await wait(110,g);
+  }
+  q('[data-x]').classList.add('on');
+  await wait(2000,g);
+}
+async function h4(g){ /* kılavuzlu okuma */
+  const W='Kâşif arı, peteklerin üzerinde sekiz rakamına benzeyen bir yol çizer. Bu yolun ortasındaki düz bölümde gövdesini hızla sallar.'.split(' ');
+  const q=mount($('hoBox'),`
+    <div class="lbl">Kılavuzlu okuma · Arıların dili</div>
+    <div class="ho-para" data-p>${W.map(w=>`<span>${w}</span>`).join(' ')}</div>
+    <div class="ho-meta"><span>260 kelime/dk</span><span class="num" data-y>%0</span></div>
+    <div class="bar"><i data-b style="width:0%;transition:width .2s"></i></div>
+    <div class="ho-ipucu"><div><b>1</b>Dokun: dur, yine dokun: devam</div><div><b>2</b>Kelimeye basılı tut: oradan başla</div></div>`);
+  await wait(900,g);
+  const p=[...q('[data-p]').children];
+  for(let i=0;i<p.length;i++){
+    if(i)p[i-1].className='gec';p[i].className='on';
+    const y=Math.round((i+1)/p.length*100);q('[data-y]').textContent='%'+y;q('[data-b]').style.width=y+'%';
+    await wait(/[.,]$/.test(W[i])?380:230,g);
+  }
+  p[p.length-1].className='gec';
+  await wait(1400,g);
+}
+async function h5(g){ /* kitap okuyucu */
+  const sayfa=(dizi,ust)=>`<div class="ho-sayfa"${ust?' data-ust':''}>${ust?'<h4>Semaver</h4>':''}${dizi.map(w=>w?`<div class="ho-sat" style="width:${w}%"></div>`:'<div class="ho-bos"></div>').join('')}</div>`;
+  const q=mount($('hoBox'),`
+    <div class="lbl">Kitaplığım · Sait Faik, Semaver</div>
+    <div class="ho-ust" style="margin-top:6px"><span data-k>Bölümde 6 sayfa kaldı</span><span>✕</span></div>
+    <div class="ho-kitap" data-t>${sayfa([100,96,99,92,100,97,58,0,95,100,98,94,100,99,71,0,97,100,90])}${sayfa([97,100,94,99,62,0,100,96,98,100,93,99,80,0,96,100],1)}</div>
+    <div class="ho-meta" style="margin-top:8px"><span>≈ 38 dk kaldı · %32</span><span class="num" data-n>24 / 74</span></div>
+    <div class="toast dark" data-x>Tema: Sepya</div>`);
+  await wait(1600,g);
+  q('[data-ust]').classList.add('cev');
+  await wait(500,g);
+  q('[data-n]').textContent='25 / 74';q('[data-k]').textContent='Bölümde 5 sayfa kaldı';
+  await wait(1300,g);
+  q('[data-t]').classList.add('sepya');q('[data-x]').classList.add('on');
+  await wait(2200,g);
+}
+async function h6(g){ /* hız gelişimi */
+  const V=[212,220,231,228,241,250,259,268],y=v=>(98-(v-200)*1.05).toFixed(1),x=i=>(12+i*24.4).toFixed(1);
+  const q=mount($('hoBox'),`
+    <div class="lbl">İlerleme · Hız gelişimi</div>
+    <div class="card" style="margin-top:8px">
+      <div class="mut">Etkin hız</div>
+      <div class="big num" style="margin:2px 0 2px"><span data-v>212</span> <span style="font:600 13px Inter,sans-serif">kelime/dk</span></div>
+      <div class="mut" style="color:#4F7357;font-weight:600" data-p>Başlangıç: ilk okuman</div>
+      <div class="ho-graf" data-g><svg viewBox="0 0 194 112"><line x1="6" x2="188" y1="${y(212)}" y2="${y(212)}" stroke="#C9C3B5" stroke-dasharray="4 4"/><text x="188" y="${+y(212)+12}" text-anchor="end">Başlangıç</text><polyline class="ho-cizgi" pathLength="100" points="${V.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="#D97757" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle data-c cx="${x(7)}" cy="${y(268)}" r="4.5" fill="#D97757" opacity="0" style="transition:opacity .3s"/></svg></div>
+    </div>
+    <div class="mut" style="margin:10px 2px 0">Etkin hız = kelime/dk × anlama</div>`);
+  await wait(800,g);
+  q('[data-g]').classList.add('ciz');
+  tween(1600,p=>{q('[data-v]').textContent=Math.round(212+56*p)});
+  await wait(1700,g);
+  q('[data-c]').style.opacity=1;q('[data-p]').textContent='+%26 başlangıca göre';
+  await wait(2400,g);
+}
+const HO=[
+{t:['Hızlı okuyucu','Speed reader','Schnellleser','Lector rápido','Lecteur rapide'],run:h1},
+{t:['Göz takibi','Eye tracking','Augentraining','Seguimiento ocular','Suivi oculaire'],run:h2},
+{t:['Schulte tablosu','Schulte table','Schulte-Tabelle','Tabla de Schulte','Table de Schulte'],run:h3},
+{t:['Kılavuzlu okuma','Guided reading','Geführtes Lesen','Lectura guiada','Lecture guidée'],run:h4},
+{t:['Kitap okuyucu','Book reader','Bücher lesen','Lector de libros','Liseuse'],run:h5},
+{t:['Hız gelişimi','Speed progress','Tempo-Fortschritt','Progreso de velocidad','Progression de la vitesse'],run:h6}];
+
 /* ================= Döngü ================= */
 async function play(list,capId,dotsId,g){
   try{
@@ -1057,7 +1262,7 @@ async function play(list,capId,dotsId,g){
     for(;;){for(let i=0;i<list.length;i++){caption(capId,dotsId,list,i);await list[i].run(g)}}
   }catch(e){if(e!=='stop')console.error(e)}
 }
-function start(){gen++;play(PZ,'pzCap','pzDots',gen);play(NP,'npCap','npDots',gen)}
+function start(){gen++;play(PZ,'pzCap','pzDots',gen);play(NP,'npCap','npDots',gen);play(HO,'hoCap','hoDots',gen)}
 restartDemos=start;
 start();
 
